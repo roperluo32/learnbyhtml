@@ -5,6 +5,7 @@
 ## 教程
 
 - [Grill 与 AI 工程技能](https://roperluo32.github.io/learnbyhtml/grill/) · 12 个技能的中英对照、访谈演示及工单实战。
+- [游戏开发 Skills 中文手册](https://roperluo32.github.io/learnbyhtml/gamedev/) · 83 篇技能中英对照、技能推荐器、实战与工作流。
 
 ## 添加新教程
 
@@ -13,3 +14,5 @@
 3. 检查公开内容、来源、许可和链接，将改动推送至 `main`。GitHub Pages 从仓库根目录构建。
 
 Grill 教程包含 Matt Pocock 的 [skills](https://github.com/mattpocock/skills) 源码及中文翻译，原始许可见 [grill/LICENSE](grill/LICENSE)。
+
+游戏开发手册收录 [awesome-gamedev-agent-skills](https://github.com/gamedev-skills/awesome-gamedev-agent-skills/tree/70affc740b0922045f13f673e582c9605b3e7069) 的原文、中文翻译和补充解读。上游采用 [Apache-2.0](gamedev/LICENSE)，署名见 [NOTICE](gamedev/NOTICE)。
