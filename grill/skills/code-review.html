@@ -1,0 +1,163 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>双维度审查 · code-review</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#f6f6f0;color:#192e32;font:16px/1.75 'Microsoft YaHei',sans-serif}main,nav{max-width:1060px;margin:auto;padding:0 28px}header{position:sticky;top:0;background:#f6f6f0f7;border-bottom:1px solid #d3dcd6;z-index:2}nav{display:flex;gap:25px;align-items:center;white-space:nowrap;height:58px;overflow:auto;font-size:14px}nav strong{margin-right:auto;letter-spacing:2px}a{color:#006f67;text-underline-offset:4px}nav a{text-decoration:none;color:#395354}nav a:hover,nav a.on{color:#007466;text-decoration:underline}section{border-bottom:1px solid #c9d6cf;padding:46px 0}small{color:#00736b;font:bold 12px/1.7 Consolas,monospace;letter-spacing:1.6px}h1,h2,h3{line-height:1.32;margin:10px 0 14px;letter-spacing:-.04em}h1{font-size:clamp(32px,5vw,54px)}h2{font-size:31px}h3{font-size:21px;margin-top:28px}p{margin:8px 0}b{font-size:17px}em{font-style:normal;color:#006d60}button,select{cursor:pointer;font:inherit;font-size:14px;border:1px solid #b2c9c2;border-radius:7px;background:white;color:#135851;padding:6px 13px}button:hover,button.active{background:#00695e;color:white}button:focus-visible,a:focus-visible{outline:3px solid #da8726}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.card,article,details{background:white;border:1px solid #cedbd5;border-radius:14px;padding:22px;min-width:0}.card{background:#123e40;color:white;border:none;padding:26px}.card+div.card{background:#d9eee5;color:#133e3d}.card h3{font:700 clamp(21px,3vw,30px) Consolas,monospace;margin:8px 0 18px}.card small{color:inherit}.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}.flow span{background:#e5eee9;padding:8px 14px;border-radius:8px;font-weight:bold;font-size:14px}.card span{background:#ffffff22}.card+div span{background:white}.card p{font-size:15px}.table{overflow:auto;border:1px solid #cfdbd6;border-radius:12px;margin:19px 0;background:white}table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}td{padding:12px 16px;vertical-align:top;min-width:120px}tr+tr{border-top:1px solid #e0e7e2}tr:first-child{background:#e2ebe6;font-weight:bold}td:first-child{font-weight:bold}code,pre{font:15px/1.7 Consolas,'Microsoft YaHei',monospace}code{overflow-wrap:anywhere;color:#03665b}.box{position:relative;background:#142f34;border-radius:11px;color:#f1faf7;margin:12px 0}.copy{position:absolute;top:9px;right:10px;color:#ccede7;background:#23474b;border:0;padding:4px 10px}pre{margin:0;padding:44px 20px 18px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}.hint{background:#fff0d7;padding:14px 18px;border-left:4px solid #e2a44a;margin:16px 0;font-size:15px}article{margin:16px 0}article h3{margin:0 0 10px}summary{cursor:pointer;font-weight:bold;overflow-wrap:anywhere}details{margin:10px 0;padding:15px 20px}summary small{float:right}details pre{max-height:65vh;overflow:auto}details p,.muted,footer{color:#506567;font-size:14px}footer{padding:25px 0 60px}#answer{background:#e8f5ef;border-radius:10px;margin-top:18px;padding:18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs a{margin-left:auto}#s6 details{scroll-margin-top:4px}#s6 summary{font:700 18px/1.7 Consolas,monospace}select{max-width:100%}[hidden]{display:none!important}
+@media(max-width:720px){main,nav{padding:0 16px}nav{gap:15px}.pair{grid-template-columns:1fr}.card,article,details{padding:15px}h2{font-size:25px}section{padding:30px 0}td{padding:10px;min-width:95px;font-size:14px}td:first-child{overflow-wrap:anywhere}summary small{display:none}pre{font-size:13px;padding-inline:12px}.flow{gap:6px}.flow span{padding:6px}b{font-size:16px}}
+@media print{header,button,select,.tabs{display:none}body{background:white;color:black}details pre{max-height:none}details,section{break-inside:auto}.box,.card{background:white;color:black}tr{break-inside:avoid}main{padding:0}.table{overflow:visible}td{min-width:0;overflow-wrap:anywhere}}
+</style><style>
+main,nav{max-width:1140px}nav strong{letter-spacing:1px}nav a:first-child{font-weight:bold}h1{letter-spacing:-.045em}h2{font-size:26px}section{padding:32px 0}header{box-shadow:0 2px 10px #122a3005}.hero{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:35px 0 24px}.hero h1{margin:6px 0;font-size:clamp(31px,4vw,47px)}.hero p{margin:0}.stamp{font:700 50px/1 Consolas;color:#087567;letter-spacing:-4px}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.tile{display:flex;flex-direction:column;grid-column:span 2;padding:19px;background:white;border:1px solid #cedbd5;border-radius:14px;text-decoration:none;color:inherit;min-width:0;transition:transform .18s,border-color .18s}.tile:hover{transform:translateY(-3px);border-color:#00736b;box-shadow:0 6px 16px #173c3910}.tile:nth-child(-n+2){grid-column:span 3;background:#d9eee5;border-color:transparent}.tile:first-child{background:#123e40;color:white}.tile:first-child small,.tile:first-child .desc{color:#d1ebe6}.tile strong{font:700 22px/1.3 Consolas,monospace;letter-spacing:-.5px}.tile small{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;letter-spacing:.7px;font-size:13px}.tile i{font:20px/1 sans-serif}.desc{font-size:14px;color:#46605f;margin-top:6px}.tile:nth-last-child(-n+2){grid-column:span 3}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}.bar input{margin-left:auto;max-width:100%;width:240px;padding:10px 12px;border:1px solid #b2c9c2;border-radius:8px;font:inherit;font-size:14px}.bar button{border-radius:30px}.grid.filtered .tile{grid-column:span 3}#directory{padding-top:0}.next{display:flex;gap:12px;justify-content:space-between;margin:24px 0;flex-wrap:wrap}.next a,.pill{background:#e1ebe5;padding:8px 12px;border-radius:9px;text-decoration:none}.pill{display:inline-block;margin:4px}#source pre{white-space:pre-wrap;line-height:1.9}.crumb{color:#4b6463;font-size:14px}.ref{font:600 16px Consolas}.flow span{flex:1;text-align:center}.feature{background:#123e40;color:white;padding:25px;border-radius:16px}.feature small{color:#a4dfce}.feature h1{font-family:Consolas,monospace;overflow-wrap:anywhere}.feature .stamp{color:#9edacc}.feature p{color:#ecf7f4}.skill main{max-width:990px}.skill section:first-child{padding-top:25px}.skill nav select{margin-left:auto}.skill .table{margin-bottom:12px}.skill h2{margin-top:0}#source{border-bottom:0}.skill .pair article{margin:0}#overview>h1{font-size:34px}.skill footer{padding-bottom:25px}#directory+section{margin-top:10px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.grid .tile,.grid.filtered .tile{grid-column:span 1}.bar input{margin-left:0}.stamp{display:none}.skill nav select{max-width:155px}.flow span{flex:auto}}
+@media(max-width:580px){.grid{display:block}.tile{margin-bottom:10px;padding:15px}.tile small{margin-bottom:4px}.bar input{width:100%}.hero{padding-top:23px}.hero h1{font-size:30px}.hero p{font-size:14px}.feature{padding:17px}.skill nav{gap:12px}.skill nav a:nth-child(3){display:none}.skill nav select{max-width:155px;font-size:13px;padding:5px}.skill .flow{display:grid;grid-template-columns:1fr;text-align:center;font-size:0;gap:3px}.skill .flow span+span:before{content:"↓ ";color:#076b64}.next a{font-size:13px}#overview>h1{font-size:27px}.skill td:first-child{min-width:83px}.bar button{font-size:13px;padding:5px 9px}}
+@media print{.bar,.next,.stamp{display:none}.tile,.tile:first-child,.feature,.tile:first-child .desc,.feature p{background:white;color:black}a{color:inherit}}
+.hub{display:flex;align-items:center;justify-content:space-between;background:#faecd1;border:1px solid #edce95;color:#614520;padding:14px 18px;margin:0 0 20px;text-decoration:none;border-radius:12px;gap:9px;flex-wrap:wrap}.hub span{font-size:14px}.hub:hover{background:#f6e1b9}.tile strong,.next a,.pill,.ref,td{overflow-wrap:anywhere}.tile#setup-matt-pocock-skills strong{font-size:clamp(16px,2vw,21px)}.skill .hero h1.long{font-size:clamp(20px,4vw,38px)}.box pre{word-break:normal}.skill .hero h1{letter-spacing:-.045em}.navlinks{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.navlinks a{font-size:14px;padding:6px 10px;background:#e0ece7;border-radius:8px;text-decoration:none}
+@media(min-width:851px){.grid:not(.filtered) .tile:nth-last-child(-n+4){grid-column:span 3}}@media(max-width:580px){.skill .hero h1.long{font-size:clamp(17px,5vw,23px)}.skill nav select{max-width:130px}.tile#setup-matt-pocock-skills strong{font-size:18px}}
+</style><body class="skill"><header><nav><a href="../index.html#directory">← 总览</a><a href="#use">使用方法</a><a href="#example">案例</a><a href="#source">中英源码</a><select aria-label="切换技能" onchange="location.href=this.value"><option value="grill-me.html" >grill-me</option><option value="grill-with-docs.html" >grill-with-docs</option><option value="grilling.html" >grilling</option><option value="domain-modeling.html" >domain-modeling</option><option value="wayfinder.html" >wayfinder</option><option value="to-spec.html" >to-spec</option><option value="to-tickets.html" >to-tickets</option><option value="implement.html" >implement</option><option value="code-review.html" selected>code-review</option><option value="retro.html" >retro</option><option value="setup-matt-pocock-skills.html" >setup-matt-pocock-skills</option><option value="triage.html" >triage</option></select></nav></header><main><section><div class="hero feature"><div><small>AI HERO　 /　 双维度审查</small><h1>code-review</h1><p>分别找出违反规范和偏离需求的改动。</p></div><div class="stamp">09</div></div>
+ <div class="flow"><span>确认基准与变更</span> → <span>独立检查两类问题</span> → <span>分栏报告</span></div>
+ <b>什么时候用</b>　已经有代码变更，需要分别核对项目规范和需求。<br><b>完成标志</b>　规范与规格各有问题数和最严重问题。缺规格时明确报告跳过。</section>
+ <section id="use"><h2>如何使用</h2><b>在编程助手里输入</b><div class="box"><button class="copy">复制示例</button><pre>/code-review 以 main 为基准审查本次改动，规格见周榜工单。重点核对封榜后的行为。</pre></div><div class="hint">用漏掉的边界用例作为复盘材料。</div><h3>安装命令</h3><p class="muted">在有 Node.js 和 npx 的终端执行。已安装可跳过。Codex 中输入 $ 搜索技能。</p><div class="box"><button class="copy">复制</button><pre>npx skills@latest add mattpocock/skills --skill=code-review</pre></div><p class="muted">涉及工单读写时先确认项目配置，缺少配置可用 /setup-matt-pocock-skills。</p></section><section id="example"><small>教学示例　 /　 跨服周榜</small><h2>双维度审查时，关注什么？</h2><b>代码结构合规，但使用了小于等于，导致截止时刻的积分也被算入。应在规格审查中指出。</b><div class="table"><table><tr><td>审查维度</td><td>示例报告</td></tr><tr><td>Standards · 代码规范</td><td>未发现违反仓库明文规范的地方</td></tr><tr><td>Spec · 需求规格</td><td>发现 1 项。截止点要求排除，实际判断包含等号</td></tr></table></div><a class="hub" href="../tickets.html"><strong>工单流转指南</strong><span>查看完整示例与可复制模板 →</span></a><a href="../index.html#s5">查看总览中的相关教程 →</a></section><section id="source"><h2>SKILL.md · 中英对照</h2><p class="muted">上游版本 61703f8　/　89 行英文原文　/　中文译文供学习</p><div class="tabs"><button class="active" data-lang="0">中文译文</button><button data-lang="1">英文原文</button><a href="https://github.com/mattpocock/skills/blob/61703f8f71d668e40369940cc95e0d758d02e67b/skills/engineering/code-review/SKILL.md">上游源码 ↗</a></div><div class="src"><div class="box"><button class="copy">复制译文</button><pre>---
+name: code-review
+description: 从指定提交、分支、标签或共同祖先开始，分别审查仓库编码规范与原始需求的符合程度。两个子代理并行工作，并列报告。适用于分支、拉取请求、进行中的更改或从某点开始的审查。
+---
+
+围绕用户给出的基准点，从两个维度审查变更。
+- 规范：代码是否符合仓库明文规定？
+- 规格：是否忠实实现原始工单或规格？
+
+两个维度各启用一个全新上下文的子代理，并行工作，避免互相影响。最后汇总。若没有提供工单系统信息，请用户运行 /setup-matt-pocock-skills。
+
+## 1. 固定基准点
+采用用户提供的提交哈希、分支、标签、main、HEAD~5 等。没给就问。
+
+用 git diff --merge-base &lt;fixed-point&gt; 查看差异，另加 git ls-files --others --exclude-standard 找出的未跟踪文件。用 git log &lt;fixed-point&gt;..HEAD --oneline 列出提交。
+
+先用 git rev-parse &lt;fixed-point&gt; 验证引用，确认差异非空。无效引用或空变更应在启动子代理之前报错。
+
+## 2. 依次寻找规格来源
+1. 提交信息里的引用，如 #123、Closes #45 或 GitLab !67，按工单系统文档获取。
+2. 用户传入的路径。
+3. docs/、specs/ 或 .scratch/ 下与分支或功能匹配的规格。
+4. 找不到就询问用户。若确实没有，跳过规格审查并报告“无可用规格”。
+
+## 3. 寻找规范来源
+搜集仓库内所有指导编码的文件。若存在 CODING_STANDARDS.md、CONTRIBUTING.md，必须列入。
+
+即使仓库没有文档，仍参考 Fowler《重构》第三章的代码坏味道清单。仓库明文规范优先，明确认可的做法不报。每条坏味道只是需要判断的线索，标记为“可能存在……”，不得视为硬性违规。跳过工具已强制检查的内容。
+
+逐项对照差异，识别问题并考虑改法。
+- 神秘命名：函数、变量或类型名看不出用途 → 重命名。找不到贴切名称时检查设计。
+- 重复代码：多处改动有相同逻辑 → 抽出共用部分。
+- 依恋情结：方法更多访问别的对象的数据 → 将方法移到那个对象上。
+- 数据泥团：相同字段或参数总一起出现 → 封装成一个类型传递。
+- 基本类型偏执：用基本类型或字符串代替领域概念 → 给概念独立的小类型。
+- 重复的分支判断：多处对相同类型反复做相同判断 → 用多态或共用一张映射表。
+- 霰弹式修改：一次逻辑变化要改许多文件 → 同时变化的部分放进同一模块。
+- 发散式变化：一个模块因多个无关理由改动 → 按变化原因拆开。
+- 夸夸其谈的通用性：为规格未要求的需求增加抽象、参数或钩子 → 删掉，先内联，等实际需要再抽象。
+- 过长的消息链：调用方依赖 a.b().c().d() 等内部路径 → 在首个对象上用一个方法隐藏路径。
+- 中间人：类或函数主要做转发 → 删除中间层，直达目标。
+- 被拒绝的遗赠：子类或实现者忽略或重写大部分继承内容 → 改用组合。
+
+## 4. 并行启动两个子代理
+同时在前台启动，收集返回报告。
+
+给规范审查者提供两条差异相关命令及提交清单、步骤 3 的规范文件列表及完整坏味道清单（它无法自行获得）。要求按文件或改动块列出所有违反明文规范的位置，注明文件和规则。对每个疑似坏味道，给出名称并引用代码块。区分硬性违规与判断项，明文规范优先，跳过工具已管的内容。
+
+给规格审查者提供两条命令、提交清单、规格路径或完整内容。要求指出遗漏或部分实现的需求、额外增加的行为，以及看似实现但可能有误的需求。每项都引用对应规格原文。
+
+无规格则跳过该子代理，在最终报告中说明。
+
+## 5. 汇总
+在 ## Standards 和 ## Spec 下分别展示原报告，可轻微整理。不要合并或重新排序。
+
+最后用一行列出各维度的问题总数及各自最严重的问题（若有），不要跨维度选一个最严重的问题。
+
+## 为什么分开
+代码可能完全合规却做错功能，也可能准确实现需求却破坏项目约定。分别报告能避免一个维度掩盖另一个维度。</pre></div></div><div class="src" hidden><div class="box"><button class="copy">复制原文</button><pre>---
+name: code-review
+description: &quot;Review the changes since a fixed point (commit, branch, tag, or merge-base) along two axes: Standards (does the code follow this repo&#x27;s documented coding standards?) and Spec (does the code match what the originating issue/spec asked for?). Runs both reviews in parallel sub-agents and reports them side by side. Use when the user wants to review a branch, a PR, work-in-progress changes, or asks to \&quot;review since X\&quot;.&quot;
+---
+
+Two-axis review of the changes since a fixed point the user supplies:
+
+- **Standards**: does the code conform to this repo&#x27;s documented coding standards?
+- **Spec**: does the code faithfully implement the originating issue / spec?
+
+Both axes run as **parallel sub-agents** so they don&#x27;t pollute each other&#x27;s context, then this skill aggregates their findings. Start every sub-agent with a fresh context window.
+
+The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+
+## Process
+
+### 1. Pin the fixed point
+
+Whatever the user said is the fixed point (a commit SHA, branch name, tag, `main`, `HEAD~5`, etc.). If they didn&#x27;t specify one, ask for it.
+
+The diff is `git diff --merge-base &lt;fixed-point&gt;` plus the untracked files (`git ls-files --others --exclude-standard`). List the commits with `git log &lt;fixed-point&gt;..HEAD --oneline`.
+
+Before going further, confirm the fixed point resolves (`git rev-parse &lt;fixed-point&gt;`) and the diff is non-empty. A bad ref or empty diff should fail here, not inside two parallel sub-agents.
+
+### 2. Identify the spec source
+
+Look for the originating spec, in this order:
+
+1. Issue references in the commit messages (`#123`, `Closes #45`, GitLab `!67`, etc.), fetched via the workflow in the tracker doc.
+2. A path the user passed as an argument.
+3. A spec file under `docs/`, `specs/`, or `.scratch/` matching the branch name or feature.
+4. If nothing is found, ask the user where the spec is. If they say there isn&#x27;t one, the **Spec** sub-agent will skip and report &quot;no spec available&quot;.
+
+### 3. Identify the standards sources
+
+Search the repo for every file that documents how code should be written. When `CODING_STANDARDS.md` or `CONTRIBUTING.md` exists, it must be on the list.
+
+On top of whatever the repo documents, the Standards axis always carries the **smell baseline** below: a fixed set of Fowler code smells (_Refactoring_, ch.3) that applies even when a repo documents nothing. Two rules bind it:
+
+- **The repo overrides.** A documented repo standard always wins; where it endorses something the baseline would flag, suppress the smell.
+- **Always a judgement call.** Each smell is a labelled heuristic (&quot;possible Feature Envy&quot;), never a hard violation. Like any standard here, skip anything tooling already enforces.
+
+Each smell reads *what it is* → *how to fix*; match it against the diff:
+
+- **Mysterious Name**: a function, variable, or type whose name doesn&#x27;t reveal what it does or holds. → rename it; if no honest name comes, the design&#x27;s murky.
+- **Duplicated Code**: the same logic shape appears in more than one hunk or file in the change. → extract the shared shape, call it from both.
+- **Feature Envy**: a method that reaches into another object&#x27;s data more than its own. → move the method onto the data it envies.
+- **Data Clumps**: the same few fields or params keep travelling together (a type wanting to be born). → bundle them into one type, pass that.
+- **Primitive Obsession**: a primitive or string standing in for a domain concept that deserves its own type. → give the concept its own small type.
+- **Repeated Switches**: the same `switch`/`if`-cascade on the same type recurs across the change. → replace with polymorphism, or one map both sites share.
+- **Shotgun Surgery**: one logical change forces scattered edits across many files in the diff. → gather what changes together into one module.
+- **Divergent Change**: one file or module is edited for several unrelated reasons. → split so each module changes for one reason.
+- **Speculative Generality**: abstraction, parameters, or hooks added for needs the spec doesn&#x27;t have. → delete it; inline back until a real need shows.
+- **Message Chains**: long `a.b().c().d()` navigation the caller shouldn&#x27;t depend on. → hide the walk behind one method on the first object.
+- **Middle Man**: a class or function that mostly just delegates onward. → cut it, call the real target direct.
+- **Refused Bequest**: a subclass or implementer that ignores or overrides most of what it inherits. → drop the inheritance, use composition.
+
+### 4. Spawn both sub-agents in parallel
+
+Issue both sub-agent calls together, in the foreground, and aggregate the reports they return.
+
+**Standards sub-agent prompt** should include:
+
+- Both diff commands and the commit list.
+- The list of standards-source files you found in step 3, **plus the smell baseline from step 3** pasted in full (the sub-agent has no other access to it).
+- The brief: &quot;Report, per file/hunk where relevant, (a) every place the diff violates a documented standard: cite the standard (file + the rule); and (b) any baseline smell you spot: name it and quote the hunk. Distinguish hard violations from judgement calls: documented-standard breaches can be hard, but baseline smells are always judgement calls, and a documented repo standard overrides the baseline. Skip anything tooling enforces.&quot;
+
+**Spec sub-agent prompt** should include:
+
+- Both diff commands and the commit list.
+- The path or fetched contents of the spec.
+- The brief: &quot;Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn&#x27;t asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding.&quot;
+
+If the spec is missing, skip the Spec sub-agent and note this in the final report.
+
+### 5. Aggregate
+
+Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+
+End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don&#x27;t pick a single winner across axes: that&#x27;s the reranking the separation exists to prevent.
+
+## Why two axes
+
+A change can pass one axis and fail the other:
+
+- Code that follows every standard but implements the wrong thing → **Standards pass, Spec fail.**
+- Code that does exactly what the issue asked but breaks the project&#x27;s conventions → **Spec pass, Standards fail.**
+
+Reporting them separately stops one axis from masking the other.</pre></div></div></section><div class="next"><a href="../index.html#directory">← 全部技能</a><a href="retro.html">接着读　复盘开发过程 · retro →</a></div><footer>Matt Pocock · MIT　<a href="../index.html#s7">版本说明与许可</a></footer></main><script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+all('.copy').forEach(b=>b.onclick=async()=>{let p=b.nextElementSibling,v=p.textContent,old=b.innerText;try{await navigator.clipboard.writeText(v);b.innerText='已复制'}catch{let r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);b.innerText=document.execCommand('copy')?'已复制':'请手动复制'}setTimeout(()=>b.innerText=old,1400)})
+all('[data-lang]').forEach(b=>b.onclick=()=>{all('.src').forEach((s,i)=>s.hidden=i!==+b.dataset.lang);all('[data-lang]').forEach(x=>x.classList.toggle('active',x===b))})</script></body></html>

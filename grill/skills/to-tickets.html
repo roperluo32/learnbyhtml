@@ -1,0 +1,182 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拆分开发工单 · to-tickets</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#f6f6f0;color:#192e32;font:16px/1.75 'Microsoft YaHei',sans-serif}main,nav{max-width:1060px;margin:auto;padding:0 28px}header{position:sticky;top:0;background:#f6f6f0f7;border-bottom:1px solid #d3dcd6;z-index:2}nav{display:flex;gap:25px;align-items:center;white-space:nowrap;height:58px;overflow:auto;font-size:14px}nav strong{margin-right:auto;letter-spacing:2px}a{color:#006f67;text-underline-offset:4px}nav a{text-decoration:none;color:#395354}nav a:hover,nav a.on{color:#007466;text-decoration:underline}section{border-bottom:1px solid #c9d6cf;padding:46px 0}small{color:#00736b;font:bold 12px/1.7 Consolas,monospace;letter-spacing:1.6px}h1,h2,h3{line-height:1.32;margin:10px 0 14px;letter-spacing:-.04em}h1{font-size:clamp(32px,5vw,54px)}h2{font-size:31px}h3{font-size:21px;margin-top:28px}p{margin:8px 0}b{font-size:17px}em{font-style:normal;color:#006d60}button,select{cursor:pointer;font:inherit;font-size:14px;border:1px solid #b2c9c2;border-radius:7px;background:white;color:#135851;padding:6px 13px}button:hover,button.active{background:#00695e;color:white}button:focus-visible,a:focus-visible{outline:3px solid #da8726}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.card,article,details{background:white;border:1px solid #cedbd5;border-radius:14px;padding:22px;min-width:0}.card{background:#123e40;color:white;border:none;padding:26px}.card+div.card{background:#d9eee5;color:#133e3d}.card h3{font:700 clamp(21px,3vw,30px) Consolas,monospace;margin:8px 0 18px}.card small{color:inherit}.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}.flow span{background:#e5eee9;padding:8px 14px;border-radius:8px;font-weight:bold;font-size:14px}.card span{background:#ffffff22}.card+div span{background:white}.card p{font-size:15px}.table{overflow:auto;border:1px solid #cfdbd6;border-radius:12px;margin:19px 0;background:white}table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}td{padding:12px 16px;vertical-align:top;min-width:120px}tr+tr{border-top:1px solid #e0e7e2}tr:first-child{background:#e2ebe6;font-weight:bold}td:first-child{font-weight:bold}code,pre{font:15px/1.7 Consolas,'Microsoft YaHei',monospace}code{overflow-wrap:anywhere;color:#03665b}.box{position:relative;background:#142f34;border-radius:11px;color:#f1faf7;margin:12px 0}.copy{position:absolute;top:9px;right:10px;color:#ccede7;background:#23474b;border:0;padding:4px 10px}pre{margin:0;padding:44px 20px 18px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}.hint{background:#fff0d7;padding:14px 18px;border-left:4px solid #e2a44a;margin:16px 0;font-size:15px}article{margin:16px 0}article h3{margin:0 0 10px}summary{cursor:pointer;font-weight:bold;overflow-wrap:anywhere}details{margin:10px 0;padding:15px 20px}summary small{float:right}details pre{max-height:65vh;overflow:auto}details p,.muted,footer{color:#506567;font-size:14px}footer{padding:25px 0 60px}#answer{background:#e8f5ef;border-radius:10px;margin-top:18px;padding:18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs a{margin-left:auto}#s6 details{scroll-margin-top:4px}#s6 summary{font:700 18px/1.7 Consolas,monospace}select{max-width:100%}[hidden]{display:none!important}
+@media(max-width:720px){main,nav{padding:0 16px}nav{gap:15px}.pair{grid-template-columns:1fr}.card,article,details{padding:15px}h2{font-size:25px}section{padding:30px 0}td{padding:10px;min-width:95px;font-size:14px}td:first-child{overflow-wrap:anywhere}summary small{display:none}pre{font-size:13px;padding-inline:12px}.flow{gap:6px}.flow span{padding:6px}b{font-size:16px}}
+@media print{header,button,select,.tabs{display:none}body{background:white;color:black}details pre{max-height:none}details,section{break-inside:auto}.box,.card{background:white;color:black}tr{break-inside:avoid}main{padding:0}.table{overflow:visible}td{min-width:0;overflow-wrap:anywhere}}
+</style><style>
+main,nav{max-width:1140px}nav strong{letter-spacing:1px}nav a:first-child{font-weight:bold}h1{letter-spacing:-.045em}h2{font-size:26px}section{padding:32px 0}header{box-shadow:0 2px 10px #122a3005}.hero{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:35px 0 24px}.hero h1{margin:6px 0;font-size:clamp(31px,4vw,47px)}.hero p{margin:0}.stamp{font:700 50px/1 Consolas;color:#087567;letter-spacing:-4px}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.tile{display:flex;flex-direction:column;grid-column:span 2;padding:19px;background:white;border:1px solid #cedbd5;border-radius:14px;text-decoration:none;color:inherit;min-width:0;transition:transform .18s,border-color .18s}.tile:hover{transform:translateY(-3px);border-color:#00736b;box-shadow:0 6px 16px #173c3910}.tile:nth-child(-n+2){grid-column:span 3;background:#d9eee5;border-color:transparent}.tile:first-child{background:#123e40;color:white}.tile:first-child small,.tile:first-child .desc{color:#d1ebe6}.tile strong{font:700 22px/1.3 Consolas,monospace;letter-spacing:-.5px}.tile small{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;letter-spacing:.7px;font-size:13px}.tile i{font:20px/1 sans-serif}.desc{font-size:14px;color:#46605f;margin-top:6px}.tile:nth-last-child(-n+2){grid-column:span 3}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}.bar input{margin-left:auto;max-width:100%;width:240px;padding:10px 12px;border:1px solid #b2c9c2;border-radius:8px;font:inherit;font-size:14px}.bar button{border-radius:30px}.grid.filtered .tile{grid-column:span 3}#directory{padding-top:0}.next{display:flex;gap:12px;justify-content:space-between;margin:24px 0;flex-wrap:wrap}.next a,.pill{background:#e1ebe5;padding:8px 12px;border-radius:9px;text-decoration:none}.pill{display:inline-block;margin:4px}#source pre{white-space:pre-wrap;line-height:1.9}.crumb{color:#4b6463;font-size:14px}.ref{font:600 16px Consolas}.flow span{flex:1;text-align:center}.feature{background:#123e40;color:white;padding:25px;border-radius:16px}.feature small{color:#a4dfce}.feature h1{font-family:Consolas,monospace;overflow-wrap:anywhere}.feature .stamp{color:#9edacc}.feature p{color:#ecf7f4}.skill main{max-width:990px}.skill section:first-child{padding-top:25px}.skill nav select{margin-left:auto}.skill .table{margin-bottom:12px}.skill h2{margin-top:0}#source{border-bottom:0}.skill .pair article{margin:0}#overview>h1{font-size:34px}.skill footer{padding-bottom:25px}#directory+section{margin-top:10px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.grid .tile,.grid.filtered .tile{grid-column:span 1}.bar input{margin-left:0}.stamp{display:none}.skill nav select{max-width:155px}.flow span{flex:auto}}
+@media(max-width:580px){.grid{display:block}.tile{margin-bottom:10px;padding:15px}.tile small{margin-bottom:4px}.bar input{width:100%}.hero{padding-top:23px}.hero h1{font-size:30px}.hero p{font-size:14px}.feature{padding:17px}.skill nav{gap:12px}.skill nav a:nth-child(3){display:none}.skill nav select{max-width:155px;font-size:13px;padding:5px}.skill .flow{display:grid;grid-template-columns:1fr;text-align:center;font-size:0;gap:3px}.skill .flow span+span:before{content:"↓ ";color:#076b64}.next a{font-size:13px}#overview>h1{font-size:27px}.skill td:first-child{min-width:83px}.bar button{font-size:13px;padding:5px 9px}}
+@media print{.bar,.next,.stamp{display:none}.tile,.tile:first-child,.feature,.tile:first-child .desc,.feature p{background:white;color:black}a{color:inherit}}
+.hub{display:flex;align-items:center;justify-content:space-between;background:#faecd1;border:1px solid #edce95;color:#614520;padding:14px 18px;margin:0 0 20px;text-decoration:none;border-radius:12px;gap:9px;flex-wrap:wrap}.hub span{font-size:14px}.hub:hover{background:#f6e1b9}.tile strong,.next a,.pill,.ref,td{overflow-wrap:anywhere}.tile#setup-matt-pocock-skills strong{font-size:clamp(16px,2vw,21px)}.skill .hero h1.long{font-size:clamp(20px,4vw,38px)}.box pre{word-break:normal}.skill .hero h1{letter-spacing:-.045em}.navlinks{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.navlinks a{font-size:14px;padding:6px 10px;background:#e0ece7;border-radius:8px;text-decoration:none}
+@media(min-width:851px){.grid:not(.filtered) .tile:nth-last-child(-n+4){grid-column:span 3}}@media(max-width:580px){.skill .hero h1.long{font-size:clamp(17px,5vw,23px)}.skill nav select{max-width:130px}.tile#setup-matt-pocock-skills strong{font-size:18px}}
+</style><body class="skill"><header><nav><a href="../index.html#directory">← 总览</a><a href="#use">使用方法</a><a href="#example">案例</a><a href="#source">中英源码</a><select aria-label="切换技能" onchange="location.href=this.value"><option value="grill-me.html" >grill-me</option><option value="grill-with-docs.html" >grill-with-docs</option><option value="grilling.html" >grilling</option><option value="domain-modeling.html" >domain-modeling</option><option value="wayfinder.html" >wayfinder</option><option value="to-spec.html" >to-spec</option><option value="to-tickets.html" selected>to-tickets</option><option value="implement.html" >implement</option><option value="code-review.html" >code-review</option><option value="retro.html" >retro</option><option value="setup-matt-pocock-skills.html" >setup-matt-pocock-skills</option><option value="triage.html" >triage</option></select></nav></header><main><section><div class="hero feature"><div><small>AI HERO　 /　 拆分开发工单</small><h1>to-tickets</h1><p>把功能拆成能单独验证、按依赖推进的工作。</p></div><div class="stamp">07</div></div>
+ <div class="flow"><span>按可见行为拆分</span> → <span>确认依赖与粒度</span> → <span>批准后逐单发布</span></div>
+ <b>什么时候用</b>　规格已明确，需要让每项工作都能单独验收。<br><b>完成标志</b>　每单写清用户可见结果、验收条件、真正的前置项。无阻塞项可以直接领取。</section>
+ <section id="use"><h2>如何使用</h2><b>在编程助手里输入</b><div class="box"><button class="copy">复制示例</button><pre>/to-tickets 按刚才的规格拆周榜工单，列出依赖关系和验收条件，等我批准。</pre></div><div class="hint">先配置工单存放位置。检查拆分结果后再批准发布。</div><h3>安装命令</h3><p class="muted">在有 Node.js 和 npx 的终端执行。已安装可跳过。Codex 中输入 $ 搜索技能。</p><div class="box"><button class="copy">复制</button><pre>npx skills@latest add mattpocock/skills --skill=to-tickets</pre></div><p class="muted">涉及工单读写时先确认项目配置，缺少配置可用 /setup-matt-pocock-skills。</p></section><section id="example"><small>教学示例　 /　 跨服周榜</small><h2>拆分开发工单时，关注什么？</h2><b>先做“能查询本战区名次”，再做“封榜后能复查名次”。每单都包含相关测试。</b><div class="table"><table><tr><td>工单</td><td>依赖</td><td>验收</td></tr><tr><td>查询本战区周榜</td><td>无</td><td>玩家看不到外区名次</td></tr><tr><td>复查历史结算榜</td><td>先完成快照封存</td><td>实时榜更新后，历史名次不变</td></tr></table></div><a class="hub" href="../tickets.html"><strong>工单流转指南</strong><span>查看完整示例与可复制模板 →</span></a><a href="../index.html#s5">查看总览中的相关教程 →</a></section><section id="source"><h2>SKILL.md · 中英对照</h2><p class="muted">上游版本 61703f8　/　105 行英文原文　/　中文译文供学习</p><div class="tabs"><button class="active" data-lang="0">中文译文</button><button data-lang="1">英文原文</button><a href="https://github.com/mattpocock/skills/blob/61703f8f71d668e40369940cc95e0d758d02e67b/skills/engineering/to-tickets/SKILL.md">上游源码 ↗</a></div><div class="src"><div class="box"><button class="copy">复制译文</button><pre>---
+name: to-tickets
+description: 将计划、规格或对话拆成端到端的小工单，注明各自的前置依赖并发布到已配置的系统。本地每单一文件，在线优先用原生阻塞关系。
+disable-model-invocation: true
+---
+
+# 拆分工单
+
+把计划、规格或对话拆成一组纵向贯通的工单，每张标明哪些工单会阻塞它。若缺少工单系统与分类标签说明，请用户运行 /setup-matt-pocock-skills。
+
+## 1. 收集上下文
+使用对话中的信息。若用户提供规格路径、工单号或网址，获取并阅读完整正文及评论。
+
+## 2. 探索代码库（可选）
+尚未调查时先了解现状。标题与说明使用项目术语，遵守相关 ADR。留意能让实现更容易的预备重构，先让修改变简单，再完成简单的修改。
+
+## 3. 起草纵向切片
+- 每单沿一条窄而完整的路径贯通所需各层，包括数据结构、API、界面和测试。避免只改一层。
+- 完成后可独立演示或验证。
+- 一次全新会话能做完一单。
+- 先做必要的预备重构。
+
+标出每单开始前必须完成的工单。没有阻塞项就能立即开始。
+
+大范围机械重构是例外。列改名、共享符号改类型等操作可能一次破坏数千个调用点，无法逐个纵切通过检查。采用扩展再收缩的顺序。
+1. 让新旧形式并存，保证兼容。
+2. 按影响范围分包或分目录迁移。每批一单，依赖扩展步骤。保留旧形式，让每批都能通过持续集成检查。
+3. 所有调用方迁完才删除旧形式。删除工单依赖全部迁移批次。
+如果连分批也无法各自通过检查，保持顺序，共用一个集成分支。最后安排依赖所有批次的集成验证工单，只在该步保证检查通过。
+
+## 4. 请用户评估
+编号列出短标题、前置工单和交付的端到端行为。询问粒度是否合适、依赖是否确实必要、需要合并或继续拆分哪些工单。反复调整直到批准。
+
+## 5. 发布已批准的工单
+按 /setup-matt-pocock-skills 配置的方式发布。内容一致，依赖的表达方式不同。
+- 本地文件放在 .scratch/&lt;feature-slug&gt;/issues/&lt;NN&gt;-&lt;slug&gt;.md，按依赖顺序从 01 编号，先写前置单。用编号或标题列出依赖。每单单独一个文件，不可合并。
+- GitHub、Linear 等系统中，按依赖顺序逐张发布，使用真实标识符。优先使用平台原生阻塞关系，否则写明前置单。若来源为已有工单，按平台文档将新单设为其子单。除非另有要求，加 ready-for-agent 标签，这些任务已可由代理领取。
+
+处理所有前置项均已完成的工单。纯线性依赖则从上到下。不要关闭或修改父工单。
+
+&lt;local-ticket-template&gt;
+# &lt;NN&gt;：&lt;工单标题&gt;
+**要做什么**：从用户视角描述端到端行为，避免逐层列实现细节。
+**前置工单**：编号或标题，或“无（可立即开始）”。
+**状态**：ready-for-agent
+- [ ] 验收条件 1
+- [ ] 验收条件 2
+&lt;/local-ticket-template&gt;
+
+&lt;issue-template&gt;
+## 父工单（可选）
+标题及工单系统中的引用。
+## 要做什么
+从用户视角描述端到端行为，避免逐层罗列实现。
+## 验收条件
+- [ ] 条件 1
+- [ ] 条件 2
+## 前置工单
+- 逐项引用，或“无（可立即开始）”。已使用原生依赖时省略此节。
+&lt;/issue-template&gt;
+
+两种形式均避免易过时的路径或代码。若原型中的状态机、归约器、模式或类型结构比文字更精确，只内嵌表达决策的部分并注明来源，删去演示代码。</pre></div></div><div class="src" hidden><div class="box"><button class="copy">复制原文</button><pre>---
+name: to-tickets
+description: Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published to the configured tracker (edges as text in one file per ticket locally, or native blocking links on a real tracker).
+disable-model-invocation: true
+---
+
+# To Tickets
+
+Break a plan, spec, or conversation into a set of **tickets**: tracer-bullet vertical slices, each declaring the tickets that **block** it.
+
+The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+
+## Process
+
+### 1. Gather context
+
+Work from whatever is already in the conversation context. If the user passes a reference (a spec path, an issue number or URL) as an argument, fetch it and read its full body and comments.
+
+### 2. Explore the codebase (optional)
+
+If you have not already explored the codebase, do so to understand the current state of the code. Ticket titles and descriptions should use the project&#x27;s domain glossary vocabulary, and respect ADRs in the area you&#x27;re touching.
+
+Look for opportunities to prefactor the code to make the implementation easier. &quot;Make the change easy, then make the easy change.&quot;
+
+### 3. Draft vertical slices
+
+Break the work into **tracer bullet** tickets.
+
+&lt;vertical-slice-rules&gt;
+
+- Each slice cuts a narrow but COMPLETE path through every layer (schema, API, UI, tests): vertical, NOT a horizontal slice of one layer
+- A completed slice is demoable or verifiable on its own
+- Each slice is sized to fit in a single fresh context window
+- Any prefactoring should be done first
+
+&lt;/vertical-slice-rules&gt;
+
+Give each ticket its **blocking edges**: the other tickets that must complete before it can start. A ticket with no blockers can start immediately.
+
+**Wide refactors are the exception to vertical slicing.** A **wide refactor** is one mechanical change (rename a column, retype a shared symbol) whose **blast radius** fans across the whole codebase, so a single edit breaks thousands of call sites at once and no vertical slice can land green. Don&#x27;t force it into a tracer bullet; sequence it as **expand–contract**. First expand: add the new form beside the old so nothing breaks. Then migrate the call sites over in batches sized by blast radius (per package, per directory), each batch its own ticket blocked by the expand, keeping CI green batch to batch because the old form still exists. Finally contract: delete the old form once no caller remains, in a ticket blocked by every migrate batch. When even the batches can&#x27;t stay green alone, keep the sequence but let them share an integration branch that all block a final integrate-and-verify ticket; green is promised only there.
+
+### 4. Quiz the user
+
+Present the proposed breakdown as a numbered list. For each ticket, show:
+
+- **Title**: short descriptive name
+- **Blocked by**: which other tickets (if any) must complete first
+- **What it delivers**: the end-to-end behaviour this ticket makes work
+
+Ask the user:
+
+- Does the granularity feel right? (too coarse / too fine)
+- Are the blocking edges correct: does each ticket only depend on tickets that genuinely gate it?
+- Should any tickets be merged or split further?
+
+Iterate until the user approves the breakdown.
+
+### 5. Publish the tickets to the configured tracker
+
+Publish the approved tickets. **How** depends on the tracker `/setup-matt-pocock-skills` configured; the tickets are the same either way, only the shape of the blocking edges changes:
+
+- **Local files** → write one file per ticket under `.scratch/&lt;feature-slug&gt;/issues/&lt;NN&gt;-&lt;slug&gt;.md`, numbered from `01` in dependency order (blockers first). Each file&#x27;s &quot;Blocked by&quot; lists the numbers/titles it depends on. Use the per-ticket file template below: one ticket per file, never a single combined file.
+- **A real issue tracker (GitHub, Linear, …)** → publish one issue per ticket in dependency order (blockers first) so each ticket&#x27;s blocking edges can reference real identifiers. Use the platform&#x27;s native blocking relationship where it has one; otherwise set each ticket&#x27;s &quot;Blocked by&quot; to the blocking issues. If the source was an existing issue, make each ticket its sub-issue (tracker doc&#x27;s operation). Apply the `ready-for-agent` triage label unless instructed otherwise; the tickets are agent-grabbable by construction.
+
+Work the **frontier**: any ticket whose blockers are all done. For a purely linear chain that means top to bottom.
+
+Do NOT close or modify any parent issue.
+
+&lt;local-ticket-template&gt;
+
+# &lt;NN&gt;: &lt;Ticket title&gt;
+
+**What to build:** the end-to-end behaviour this ticket makes work, from the user&#x27;s perspective, not a layer-by-layer implementation list.
+
+**Blocked by:** the numbers/titles of the tickets that gate this one, or &quot;None (can start immediately)&quot;.
+
+**Status:** ready-for-agent
+
+- [ ] Acceptance criterion 1
+- [ ] Acceptance criterion 2
+
+&lt;/local-ticket-template&gt;
+
+&lt;issue-template&gt;
+
+## Parent (optional)
+
+The parent issue&#x27;s title followed by its reference on the tracker.
+
+## What to build
+
+The end-to-end behaviour this ticket makes work, from the user&#x27;s perspective, not layer-by-layer implementation.
+
+## Acceptance criteria
+
+- [ ] Criterion 1
+- [ ] Criterion 2
+
+## Blocked by
+
+- A reference to each blocking ticket, or &quot;None (can start immediately)&quot;. Omit this section when blockers were set as native edges.
+
+&lt;/issue-template&gt;
+
+In either form, avoid specific file paths or code snippets: they go stale fast. Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.</pre></div></div></section><div class="next"><a href="../index.html#directory">← 全部技能</a><a href="implement.html">接着读　按工单实现 · implement →</a></div><footer>Matt Pocock · MIT　<a href="../index.html#s7">版本说明与许可</a></footer></main><script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+all('.copy').forEach(b=>b.onclick=async()=>{let p=b.nextElementSibling,v=p.textContent,old=b.innerText;try{await navigator.clipboard.writeText(v);b.innerText='已复制'}catch{let r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);b.innerText=document.execCommand('copy')?'已复制':'请手动复制'}setTimeout(()=>b.innerText=old,1400)})
+all('[data-lang]').forEach(b=>b.onclick=()=>{all('.src').forEach((s,i)=>s.hidden=i!==+b.dataset.lang);all('[data-lang]').forEach(x=>x.classList.toggle('active',x===b))})</script></body></html>

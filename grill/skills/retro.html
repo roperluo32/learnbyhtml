@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>复盘开发过程 · retro</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#f6f6f0;color:#192e32;font:16px/1.75 'Microsoft YaHei',sans-serif}main,nav{max-width:1060px;margin:auto;padding:0 28px}header{position:sticky;top:0;background:#f6f6f0f7;border-bottom:1px solid #d3dcd6;z-index:2}nav{display:flex;gap:25px;align-items:center;white-space:nowrap;height:58px;overflow:auto;font-size:14px}nav strong{margin-right:auto;letter-spacing:2px}a{color:#006f67;text-underline-offset:4px}nav a{text-decoration:none;color:#395354}nav a:hover,nav a.on{color:#007466;text-decoration:underline}section{border-bottom:1px solid #c9d6cf;padding:46px 0}small{color:#00736b;font:bold 12px/1.7 Consolas,monospace;letter-spacing:1.6px}h1,h2,h3{line-height:1.32;margin:10px 0 14px;letter-spacing:-.04em}h1{font-size:clamp(32px,5vw,54px)}h2{font-size:31px}h3{font-size:21px;margin-top:28px}p{margin:8px 0}b{font-size:17px}em{font-style:normal;color:#006d60}button,select{cursor:pointer;font:inherit;font-size:14px;border:1px solid #b2c9c2;border-radius:7px;background:white;color:#135851;padding:6px 13px}button:hover,button.active{background:#00695e;color:white}button:focus-visible,a:focus-visible{outline:3px solid #da8726}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.card,article,details{background:white;border:1px solid #cedbd5;border-radius:14px;padding:22px;min-width:0}.card{background:#123e40;color:white;border:none;padding:26px}.card+div.card{background:#d9eee5;color:#133e3d}.card h3{font:700 clamp(21px,3vw,30px) Consolas,monospace;margin:8px 0 18px}.card small{color:inherit}.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}.flow span{background:#e5eee9;padding:8px 14px;border-radius:8px;font-weight:bold;font-size:14px}.card span{background:#ffffff22}.card+div span{background:white}.card p{font-size:15px}.table{overflow:auto;border:1px solid #cfdbd6;border-radius:12px;margin:19px 0;background:white}table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}td{padding:12px 16px;vertical-align:top;min-width:120px}tr+tr{border-top:1px solid #e0e7e2}tr:first-child{background:#e2ebe6;font-weight:bold}td:first-child{font-weight:bold}code,pre{font:15px/1.7 Consolas,'Microsoft YaHei',monospace}code{overflow-wrap:anywhere;color:#03665b}.box{position:relative;background:#142f34;border-radius:11px;color:#f1faf7;margin:12px 0}.copy{position:absolute;top:9px;right:10px;color:#ccede7;background:#23474b;border:0;padding:4px 10px}pre{margin:0;padding:44px 20px 18px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}.hint{background:#fff0d7;padding:14px 18px;border-left:4px solid #e2a44a;margin:16px 0;font-size:15px}article{margin:16px 0}article h3{margin:0 0 10px}summary{cursor:pointer;font-weight:bold;overflow-wrap:anywhere}details{margin:10px 0;padding:15px 20px}summary small{float:right}details pre{max-height:65vh;overflow:auto}details p,.muted,footer{color:#506567;font-size:14px}footer{padding:25px 0 60px}#answer{background:#e8f5ef;border-radius:10px;margin-top:18px;padding:18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs a{margin-left:auto}#s6 details{scroll-margin-top:4px}#s6 summary{font:700 18px/1.7 Consolas,monospace}select{max-width:100%}[hidden]{display:none!important}
+@media(max-width:720px){main,nav{padding:0 16px}nav{gap:15px}.pair{grid-template-columns:1fr}.card,article,details{padding:15px}h2{font-size:25px}section{padding:30px 0}td{padding:10px;min-width:95px;font-size:14px}td:first-child{overflow-wrap:anywhere}summary small{display:none}pre{font-size:13px;padding-inline:12px}.flow{gap:6px}.flow span{padding:6px}b{font-size:16px}}
+@media print{header,button,select,.tabs{display:none}body{background:white;color:black}details pre{max-height:none}details,section{break-inside:auto}.box,.card{background:white;color:black}tr{break-inside:avoid}main{padding:0}.table{overflow:visible}td{min-width:0;overflow-wrap:anywhere}}
+</style><style>
+main,nav{max-width:1140px}nav strong{letter-spacing:1px}nav a:first-child{font-weight:bold}h1{letter-spacing:-.045em}h2{font-size:26px}section{padding:32px 0}header{box-shadow:0 2px 10px #122a3005}.hero{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:35px 0 24px}.hero h1{margin:6px 0;font-size:clamp(31px,4vw,47px)}.hero p{margin:0}.stamp{font:700 50px/1 Consolas;color:#087567;letter-spacing:-4px}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.tile{display:flex;flex-direction:column;grid-column:span 2;padding:19px;background:white;border:1px solid #cedbd5;border-radius:14px;text-decoration:none;color:inherit;min-width:0;transition:transform .18s,border-color .18s}.tile:hover{transform:translateY(-3px);border-color:#00736b;box-shadow:0 6px 16px #173c3910}.tile:nth-child(-n+2){grid-column:span 3;background:#d9eee5;border-color:transparent}.tile:first-child{background:#123e40;color:white}.tile:first-child small,.tile:first-child .desc{color:#d1ebe6}.tile strong{font:700 22px/1.3 Consolas,monospace;letter-spacing:-.5px}.tile small{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;letter-spacing:.7px;font-size:13px}.tile i{font:20px/1 sans-serif}.desc{font-size:14px;color:#46605f;margin-top:6px}.tile:nth-last-child(-n+2){grid-column:span 3}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}.bar input{margin-left:auto;max-width:100%;width:240px;padding:10px 12px;border:1px solid #b2c9c2;border-radius:8px;font:inherit;font-size:14px}.bar button{border-radius:30px}.grid.filtered .tile{grid-column:span 3}#directory{padding-top:0}.next{display:flex;gap:12px;justify-content:space-between;margin:24px 0;flex-wrap:wrap}.next a,.pill{background:#e1ebe5;padding:8px 12px;border-radius:9px;text-decoration:none}.pill{display:inline-block;margin:4px}#source pre{white-space:pre-wrap;line-height:1.9}.crumb{color:#4b6463;font-size:14px}.ref{font:600 16px Consolas}.flow span{flex:1;text-align:center}.feature{background:#123e40;color:white;padding:25px;border-radius:16px}.feature small{color:#a4dfce}.feature h1{font-family:Consolas,monospace;overflow-wrap:anywhere}.feature .stamp{color:#9edacc}.feature p{color:#ecf7f4}.skill main{max-width:990px}.skill section:first-child{padding-top:25px}.skill nav select{margin-left:auto}.skill .table{margin-bottom:12px}.skill h2{margin-top:0}#source{border-bottom:0}.skill .pair article{margin:0}#overview>h1{font-size:34px}.skill footer{padding-bottom:25px}#directory+section{margin-top:10px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.grid .tile,.grid.filtered .tile{grid-column:span 1}.bar input{margin-left:0}.stamp{display:none}.skill nav select{max-width:155px}.flow span{flex:auto}}
+@media(max-width:580px){.grid{display:block}.tile{margin-bottom:10px;padding:15px}.tile small{margin-bottom:4px}.bar input{width:100%}.hero{padding-top:23px}.hero h1{font-size:30px}.hero p{font-size:14px}.feature{padding:17px}.skill nav{gap:12px}.skill nav a:nth-child(3){display:none}.skill nav select{max-width:155px;font-size:13px;padding:5px}.skill .flow{display:grid;grid-template-columns:1fr;text-align:center;font-size:0;gap:3px}.skill .flow span+span:before{content:"↓ ";color:#076b64}.next a{font-size:13px}#overview>h1{font-size:27px}.skill td:first-child{min-width:83px}.bar button{font-size:13px;padding:5px 9px}}
+@media print{.bar,.next,.stamp{display:none}.tile,.tile:first-child,.feature,.tile:first-child .desc,.feature p{background:white;color:black}a{color:inherit}}
+.hub{display:flex;align-items:center;justify-content:space-between;background:#faecd1;border:1px solid #edce95;color:#614520;padding:14px 18px;margin:0 0 20px;text-decoration:none;border-radius:12px;gap:9px;flex-wrap:wrap}.hub span{font-size:14px}.hub:hover{background:#f6e1b9}.tile strong,.next a,.pill,.ref,td{overflow-wrap:anywhere}.tile#setup-matt-pocock-skills strong{font-size:clamp(16px,2vw,21px)}.skill .hero h1.long{font-size:clamp(20px,4vw,38px)}.box pre{word-break:normal}.skill .hero h1{letter-spacing:-.045em}.navlinks{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.navlinks a{font-size:14px;padding:6px 10px;background:#e0ece7;border-radius:8px;text-decoration:none}
+@media(min-width:851px){.grid:not(.filtered) .tile:nth-last-child(-n+4){grid-column:span 3}}@media(max-width:580px){.skill .hero h1.long{font-size:clamp(17px,5vw,23px)}.skill nav select{max-width:130px}.tile#setup-matt-pocock-skills strong{font-size:18px}}
+</style><body class="skill"><header><nav><a href="../index.html#directory">← 总览</a><a href="#use">使用方法</a><a href="#example">案例</a><a href="#source">中英源码</a><select aria-label="切换技能" onchange="location.href=this.value"><option value="grill-me.html" >grill-me</option><option value="grill-with-docs.html" >grill-with-docs</option><option value="grilling.html" >grilling</option><option value="domain-modeling.html" >domain-modeling</option><option value="wayfinder.html" >wayfinder</option><option value="to-spec.html" >to-spec</option><option value="to-tickets.html" >to-tickets</option><option value="implement.html" >implement</option><option value="code-review.html" >code-review</option><option value="retro.html" selected>retro</option><option value="setup-matt-pocock-skills.html" >setup-matt-pocock-skills</option><option value="triage.html" >triage</option></select></nav></header><main><section><div class="hero feature"><div><small>AI HERO　 /　 复盘开发过程</small><h1>retro</h1><p>找出下一次能避免同类失误的环境改进。</p></div><div class="stamp">10</div></div>
+ <div class="flow"><span>读取会话证据</span> → <span>定位漏检原因</span> → <span>按严重程度给建议</span></div>
+ <b>什么时候用</b>　一次开发结束，希望下一次更早发现同类问题。<br><b>完成标志</b>　每条建议有具体场景和可执行的改进。机械问题优先用自动检查处理。</section>
+ <section id="use"><h2>如何使用</h2><b>在编程助手里输入</b><div class="box"><button class="copy">复制示例</button><pre>/retro 复盘本次会话。为什么我们到审查时才发现重复发奖？请按严重程度给建议。</pre></div><div class="hint">把仍需取舍的改进交给下一轮访谈。</div>相关技能　<code>writing-for-agents</code>　<h3>安装命令</h3><p class="muted">在有 Node.js 和 npx 的终端执行。已安装可跳过。Codex 中输入 $ 搜索技能。</p><div class="box"><button class="copy">复制</button><pre>npx skills@latest add mattpocock/skills --skill=retro --skill=writing-for-agents</pre></div></section><section id="example"><small>教学示例　 /　 跨服周榜</small><h2>复盘开发过程时，关注什么？</h2><b>迟到积分直到审查才被发现。检查已有边界测试是否接入持续集成，再决定是否新增测试。</b><div class="table"><table><tr><td>证据</td><td>可执行建议</td></tr><tr><td>只测了早到和晚到的事件</td><td>增加刚好命中截止时刻的测试</td></tr><tr><td>本地有测试，持续集成没运行</td><td>修复测试任务的筛选范围</td></tr></table></div><a href="../index.html#s5">查看总览中的相关教程 →</a></section><section id="source"><h2>SKILL.md · 中英对照</h2><p class="muted">上游版本 61703f8　/　44 行英文原文　/　中文译文供学习</p><div class="tabs"><button class="active" data-lang="0">中文译文</button><button data-lang="1">英文原文</button><a href="https://github.com/mattpocock/skills/blob/61703f8f71d668e40369940cc95e0d758d02e67b/skills/engineering/retro/SKILL.md">上游源码 ↗</a></div><div class="src"><div class="box"><button class="copy">复制译文</button><pre>---
+name: retro
+description: 复盘一次编程会话。
+disable-model-invocation: true
+---
+
+用户要求复盘。提出编程代理环境的改进建议，让以后的执行更顺利。
+
+## 步骤
+1. 调用 Skill 工具，传入 writing-for-agents，取得编写代理指导文件的风格指南。
+2. 读取指定会话的一手记录，必要时查找本机会话日志。未指定就使用当前会话。
+3. 从以下方面寻找改进机会。
+
+- 导航：代理是否容易找到正确文件？是否存在隐含依赖？某条信息查找过久时，考虑增加导航链接。
+- 自动检查：代理出错或仓库完全没有防护时，检查静态分析、类型、测试及文件系统规则能否拦截。先读 package.json、构建工具中的 lint/check 脚本及持续集成流程。已有检查未接入或悄悄失效时，应报告该问题，避免重复实现。提交前和持续集成都没有运行检查，本身就是问题。
+- 编码规范：审查者漏报时，判断要增加、删除或澄清什么规则。固定语法、禁用 API、导入方式、文件位置等机械问题用确定性检查。依照仓库语言和已有防护，选择成本最低的自定义静态规则、提交前钩子或持续集成任务。优先实现检查。只有跨文件一致性、与周围风格是否协调等确需判断的内容，才写进 CODING_STANDARDS.md。
+- 全局 AGENTS.md：项目或用户全局指导文件过长时，检查哪些指令能移到编码规范或自动检查中。
+- 工具成本：有昂贵调用时检查能否精简。自定义 CLI 或 MCP 是否消耗过多上下文？
+- 无效指令：指导文件臃肿时，找出不会改变代理行为的指令。
+- 信息获取：缺少关键信息时，考虑分流开发服务器日志或提供第三方服务只读访问等方式。
+
+4. 按严重程度向用户展示候选改进。
+
+## 参考
+### 实现与审查
+工作分实现和审查。实现代理要调查、写代码和排错，上下文压力最大。审查代理拿到差异，通常无须探索、编写或调试，压力最小。因此由审查代理负责把关编码规范。
+
+### 文件
+- CLAUDE.md / AGENTS.md 会进入仓库中每个代理的上下文。极度精简，通常只放导航。
+- CODING_STANDARDS.md 在审查阶段阅读。超过一千行时增加指向文档目录的导航。
+- 文档作为供其他文件引用的资料。写新文档前先找已有文档。
+- 技能可承载文档（描述会进入代理上下文），也可提供由用户调用的命令。遵循 writing-for-agents 建议。</pre></div></div><div class="src" hidden><div class="box"><button class="copy">复制原文</button><pre>---
+name: retro
+description: &quot;Conduct a retrospective on a coding session.&quot;
+disable-model-invocation: true
+---
+
+The user has asked for a **retrospective**. You are suggesting improvements to the coding agent&#x27;s **environment** to improve future runs.
+
+## Steps
+
+1. Call the Skill tool with `writing-for-agents` for the style guide to steering files.
+
+2. Read the primary sources for the session the user specifies. This may mean searching through session logs on this machine. If the user doesn&#x27;t specify a session, default to the current one.
+
+3. Look for candidates for improvement in these categories.
+
+- **Navigation**: how easy was it for the agent to find the right files? Are there hidden dependencies between files? Would a **navigation pointer** make it easier? _Use when_ the session took a long time to find a piece of information.
+- **Automated checks**: are there automated checks that could catch errors the agent made? Linting, typing, tests, filesystem linters? Read the repo&#x27;s own check command first (its `package.json`/build-tool `lint`/`check` scripts, its CI workflow), so a check that already exists but sits unwired or silently broken is the finding, not a reinvention. A repo with no **guardrail** (no pre-commit hook and no CI job running its lint/typecheck/test command) is itself a finding: an un-linted repo is a standing missed opportunity, not a neutral default. _Use when_ the agent made a mistake an automated check could have caught, or the repo has no guardrail at all.
+- **Coding standards**: should the **reviewer agent** be given a new rule to enforce? Should an existing rule be removed or clarified? Classify the violation first: a **mechanical** one (a fixed syntactic pattern, a banned API, an import shape, a file-location rule) gets a deterministic check, full stop: a custom rule in the repo&#x27;s own linter, a new pre-commit hook, or a new CI job, whichever the repo&#x27;s language and existing guardrail make cheapest. Default to building the check over writing the rule. Reserve `CODING_STANDARDS.md` for genuine **judgement calls** (cross-file consistency, &quot;matches the surrounding style,&quot; anything no guardrail could ever substitute for). _Use when_ the reviewer agent failed to catch a mistake.
+- **Global AGENTS.md**: are there any steering instructions that should be moved to coding standards (or automated checks) instead? _Use when_ the AGENTS.md file is particularly large - in the repo OR the user&#x27;s global scope.
+- **Tool economy**: did the agent make expensive tool calls that could be streamlined? Is there any custom tooling (CLI&#x27;s, MCP&#x27;s) that is particularly token-inefficient? _Use when_ the agent made an expensive tool call.
+- **No-ops**: look for instructions in steering files that don&#x27;t modify the agent&#x27;s behavior. _Use when_ the steering files are large and unwieldy.
+- **Information access**: look for opportunities to increase the agent&#x27;s access to information. Teeing dev server logs, readonly access to third-party services. _Use when_ a crucial piece of information was not available to the agent.
+
+4. Present these candidates to the user, in order of severity.
+
+## Reference
+
+### Implementation vs Review
+
+Remember that all work goes through two stages: implementation and review. The implementation agent has the most **context pressure**. They are responsible for exploration, writing code, and debugging failures.
+
+The review agent has the least context pressure - it receives a diff, so no exploration needed. It often does not need to write code or debug.
+
+This means that the review agent should be responsible for imposing coding standards, not the implementation agent.
+
+### Files
+
+You have access to several files in the repo:
+
+- `CLAUDE.md`/`AGENTS.md`: these files are pushed to the context window of any agent working in this repo. They should be used incredibly sparingly, usually only for **navigation pointers** to other files.
+- `CODING_STANDARDS.md`: this file is read during review, not implementation. Add **navigation pointers** to docs folders if the standards file gets more than 1,000 lines long.
+- Docs: use docs as references files, pointed to by other files. Look for existing docs before writing new ones.
+- Skills: use skills for docs (since their description goes into the agent&#x27;s context window), or for user-invoked commands. Follow the advice in the `writing-for-agents` skill.</pre></div></div></section><div class="next"><a href="../index.html#directory">← 全部技能</a><a href="grill-me.html">接着读　追问想法 · grill-me →</a></div><footer>Matt Pocock · MIT　<a href="../index.html#s7">版本说明与许可</a></footer></main><script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+all('.copy').forEach(b=>b.onclick=async()=>{let p=b.nextElementSibling,v=p.textContent,old=b.innerText;try{await navigator.clipboard.writeText(v);b.innerText='已复制'}catch{let r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);b.innerText=document.execCommand('copy')?'已复制':'请手动复制'}setTimeout(()=>b.innerText=old,1400)})
+all('[data-lang]').forEach(b=>b.onclick=()=>{all('.src').forEach((s,i)=>s.hidden=i!==+b.dataset.lang);all('[data-lang]').forEach(x=>x.classList.toggle('active',x===b))})</script></body></html>

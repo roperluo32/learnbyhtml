@@ -1,0 +1,237 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>跨会话规划 · wayfinder</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#f6f6f0;color:#192e32;font:16px/1.75 'Microsoft YaHei',sans-serif}main,nav{max-width:1060px;margin:auto;padding:0 28px}header{position:sticky;top:0;background:#f6f6f0f7;border-bottom:1px solid #d3dcd6;z-index:2}nav{display:flex;gap:25px;align-items:center;white-space:nowrap;height:58px;overflow:auto;font-size:14px}nav strong{margin-right:auto;letter-spacing:2px}a{color:#006f67;text-underline-offset:4px}nav a{text-decoration:none;color:#395354}nav a:hover,nav a.on{color:#007466;text-decoration:underline}section{border-bottom:1px solid #c9d6cf;padding:46px 0}small{color:#00736b;font:bold 12px/1.7 Consolas,monospace;letter-spacing:1.6px}h1,h2,h3{line-height:1.32;margin:10px 0 14px;letter-spacing:-.04em}h1{font-size:clamp(32px,5vw,54px)}h2{font-size:31px}h3{font-size:21px;margin-top:28px}p{margin:8px 0}b{font-size:17px}em{font-style:normal;color:#006d60}button,select{cursor:pointer;font:inherit;font-size:14px;border:1px solid #b2c9c2;border-radius:7px;background:white;color:#135851;padding:6px 13px}button:hover,button.active{background:#00695e;color:white}button:focus-visible,a:focus-visible{outline:3px solid #da8726}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.card,article,details{background:white;border:1px solid #cedbd5;border-radius:14px;padding:22px;min-width:0}.card{background:#123e40;color:white;border:none;padding:26px}.card+div.card{background:#d9eee5;color:#133e3d}.card h3{font:700 clamp(21px,3vw,30px) Consolas,monospace;margin:8px 0 18px}.card small{color:inherit}.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}.flow span{background:#e5eee9;padding:8px 14px;border-radius:8px;font-weight:bold;font-size:14px}.card span{background:#ffffff22}.card+div span{background:white}.card p{font-size:15px}.table{overflow:auto;border:1px solid #cfdbd6;border-radius:12px;margin:19px 0;background:white}table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}td{padding:12px 16px;vertical-align:top;min-width:120px}tr+tr{border-top:1px solid #e0e7e2}tr:first-child{background:#e2ebe6;font-weight:bold}td:first-child{font-weight:bold}code,pre{font:15px/1.7 Consolas,'Microsoft YaHei',monospace}code{overflow-wrap:anywhere;color:#03665b}.box{position:relative;background:#142f34;border-radius:11px;color:#f1faf7;margin:12px 0}.copy{position:absolute;top:9px;right:10px;color:#ccede7;background:#23474b;border:0;padding:4px 10px}pre{margin:0;padding:44px 20px 18px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}.hint{background:#fff0d7;padding:14px 18px;border-left:4px solid #e2a44a;margin:16px 0;font-size:15px}article{margin:16px 0}article h3{margin:0 0 10px}summary{cursor:pointer;font-weight:bold;overflow-wrap:anywhere}details{margin:10px 0;padding:15px 20px}summary small{float:right}details pre{max-height:65vh;overflow:auto}details p,.muted,footer{color:#506567;font-size:14px}footer{padding:25px 0 60px}#answer{background:#e8f5ef;border-radius:10px;margin-top:18px;padding:18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs a{margin-left:auto}#s6 details{scroll-margin-top:4px}#s6 summary{font:700 18px/1.7 Consolas,monospace}select{max-width:100%}[hidden]{display:none!important}
+@media(max-width:720px){main,nav{padding:0 16px}nav{gap:15px}.pair{grid-template-columns:1fr}.card,article,details{padding:15px}h2{font-size:25px}section{padding:30px 0}td{padding:10px;min-width:95px;font-size:14px}td:first-child{overflow-wrap:anywhere}summary small{display:none}pre{font-size:13px;padding-inline:12px}.flow{gap:6px}.flow span{padding:6px}b{font-size:16px}}
+@media print{header,button,select,.tabs{display:none}body{background:white;color:black}details pre{max-height:none}details,section{break-inside:auto}.box,.card{background:white;color:black}tr{break-inside:avoid}main{padding:0}.table{overflow:visible}td{min-width:0;overflow-wrap:anywhere}}
+</style><style>
+main,nav{max-width:1140px}nav strong{letter-spacing:1px}nav a:first-child{font-weight:bold}h1{letter-spacing:-.045em}h2{font-size:26px}section{padding:32px 0}header{box-shadow:0 2px 10px #122a3005}.hero{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:35px 0 24px}.hero h1{margin:6px 0;font-size:clamp(31px,4vw,47px)}.hero p{margin:0}.stamp{font:700 50px/1 Consolas;color:#087567;letter-spacing:-4px}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.tile{display:flex;flex-direction:column;grid-column:span 2;padding:19px;background:white;border:1px solid #cedbd5;border-radius:14px;text-decoration:none;color:inherit;min-width:0;transition:transform .18s,border-color .18s}.tile:hover{transform:translateY(-3px);border-color:#00736b;box-shadow:0 6px 16px #173c3910}.tile:nth-child(-n+2){grid-column:span 3;background:#d9eee5;border-color:transparent}.tile:first-child{background:#123e40;color:white}.tile:first-child small,.tile:first-child .desc{color:#d1ebe6}.tile strong{font:700 22px/1.3 Consolas,monospace;letter-spacing:-.5px}.tile small{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;letter-spacing:.7px;font-size:13px}.tile i{font:20px/1 sans-serif}.desc{font-size:14px;color:#46605f;margin-top:6px}.tile:nth-last-child(-n+2){grid-column:span 3}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}.bar input{margin-left:auto;max-width:100%;width:240px;padding:10px 12px;border:1px solid #b2c9c2;border-radius:8px;font:inherit;font-size:14px}.bar button{border-radius:30px}.grid.filtered .tile{grid-column:span 3}#directory{padding-top:0}.next{display:flex;gap:12px;justify-content:space-between;margin:24px 0;flex-wrap:wrap}.next a,.pill{background:#e1ebe5;padding:8px 12px;border-radius:9px;text-decoration:none}.pill{display:inline-block;margin:4px}#source pre{white-space:pre-wrap;line-height:1.9}.crumb{color:#4b6463;font-size:14px}.ref{font:600 16px Consolas}.flow span{flex:1;text-align:center}.feature{background:#123e40;color:white;padding:25px;border-radius:16px}.feature small{color:#a4dfce}.feature h1{font-family:Consolas,monospace;overflow-wrap:anywhere}.feature .stamp{color:#9edacc}.feature p{color:#ecf7f4}.skill main{max-width:990px}.skill section:first-child{padding-top:25px}.skill nav select{margin-left:auto}.skill .table{margin-bottom:12px}.skill h2{margin-top:0}#source{border-bottom:0}.skill .pair article{margin:0}#overview>h1{font-size:34px}.skill footer{padding-bottom:25px}#directory+section{margin-top:10px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.grid .tile,.grid.filtered .tile{grid-column:span 1}.bar input{margin-left:0}.stamp{display:none}.skill nav select{max-width:155px}.flow span{flex:auto}}
+@media(max-width:580px){.grid{display:block}.tile{margin-bottom:10px;padding:15px}.tile small{margin-bottom:4px}.bar input{width:100%}.hero{padding-top:23px}.hero h1{font-size:30px}.hero p{font-size:14px}.feature{padding:17px}.skill nav{gap:12px}.skill nav a:nth-child(3){display:none}.skill nav select{max-width:155px;font-size:13px;padding:5px}.skill .flow{display:grid;grid-template-columns:1fr;text-align:center;font-size:0;gap:3px}.skill .flow span+span:before{content:"↓ ";color:#076b64}.next a{font-size:13px}#overview>h1{font-size:27px}.skill td:first-child{min-width:83px}.bar button{font-size:13px;padding:5px 9px}}
+@media print{.bar,.next,.stamp{display:none}.tile,.tile:first-child,.feature,.tile:first-child .desc,.feature p{background:white;color:black}a{color:inherit}}
+.hub{display:flex;align-items:center;justify-content:space-between;background:#faecd1;border:1px solid #edce95;color:#614520;padding:14px 18px;margin:0 0 20px;text-decoration:none;border-radius:12px;gap:9px;flex-wrap:wrap}.hub span{font-size:14px}.hub:hover{background:#f6e1b9}.tile strong,.next a,.pill,.ref,td{overflow-wrap:anywhere}.tile#setup-matt-pocock-skills strong{font-size:clamp(16px,2vw,21px)}.skill .hero h1.long{font-size:clamp(20px,4vw,38px)}.box pre{word-break:normal}.skill .hero h1{letter-spacing:-.045em}.navlinks{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.navlinks a{font-size:14px;padding:6px 10px;background:#e0ece7;border-radius:8px;text-decoration:none}
+@media(min-width:851px){.grid:not(.filtered) .tile:nth-last-child(-n+4){grid-column:span 3}}@media(max-width:580px){.skill .hero h1.long{font-size:clamp(17px,5vw,23px)}.skill nav select{max-width:130px}.tile#setup-matt-pocock-skills strong{font-size:18px}}
+</style><body class="skill"><header><nav><a href="../index.html#directory">← 总览</a><a href="#use">使用方法</a><a href="#example">案例</a><a href="#source">中英源码</a><select aria-label="切换技能" onchange="location.href=this.value"><option value="grill-me.html" >grill-me</option><option value="grill-with-docs.html" >grill-with-docs</option><option value="grilling.html" >grilling</option><option value="domain-modeling.html" >domain-modeling</option><option value="wayfinder.html" selected>wayfinder</option><option value="to-spec.html" >to-spec</option><option value="to-tickets.html" >to-tickets</option><option value="implement.html" >implement</option><option value="code-review.html" >code-review</option><option value="retro.html" >retro</option><option value="setup-matt-pocock-skills.html" >setup-matt-pocock-skills</option><option value="triage.html" >triage</option></select></nav></header><main><section><div class="hero feature"><div><small>AI HERO　 /　 跨会话规划</small><h1>wayfinder</h1><p>跨会话追踪未决问题和前置依赖。</p></div><div class="stamp">05</div></div>
+ <div class="flow"><span>明确目标</span> → <span>建立有依赖的决策工单</span> → <span>每次解决一项</span></div>
+ <b>什么时候用</b>　未知问题太多，一次讨论无法确定全部方案。<br><b>完成标志</b>　除研究外每次最多解决一单。所有问题都有结论，且没有尚未明确的内容时完成。</section>
+ <section id="use"><h2>如何使用</h2><b>在编程助手里输入</b><div class="box"><button class="copy">复制示例</button><pre>/wayfinder 为跨服赛季改造绘制决策地图。目标是可交付的规格，暂不实施。</pre></div><div class="hint">先确认工单系统和推送权限。决策齐全后再整理规格。</div>相关技能　<a class="pill" href="grilling.html">grilling</a><a class="pill" href="domain-modeling.html">domain-modeling</a><h3>安装命令</h3><p class="muted">在有 Node.js 和 npx 的终端执行。已安装可跳过。Codex 中输入 $ 搜索技能。</p><div class="box"><button class="copy">复制</button><pre>npx skills@latest add mattpocock/skills --skill=wayfinder --skill=grilling --skill=domain-modeling --skill=research --skill=prototype</pre></div><p class="muted">涉及工单读写时先确认项目配置，缺少配置可用 /setup-matt-pocock-skills。</p></section><section id="example"><small>教学示例　 /　 跨服周榜</small><h2>跨会话规划时，关注什么？</h2><b>先调查跨服时钟偏差，再讨论封榜等待时间。转服规则可以单独讨论。</b><div class="table"><table><tr><td>决策工单</td><td>类型</td><td>何时可开始</td></tr><tr><td>历史上报延迟分布如何？</td><td>research</td><td>立即调查</td></tr><tr><td>等待多久再封榜？</td><td>grilling</td><td>读完延迟调查</td></tr><tr><td>转服后保留原战区吗？</td><td>grilling</td><td>分区方案确认后</td></tr></table></div><a class="hub" href="../tickets.html"><strong>工单流转指南</strong><span>查看完整示例与可复制模板 →</span></a><a href="../index.html#s5">查看总览中的相关教程 →</a></section><section id="source"><h2>SKILL.md · 中英对照</h2><p class="muted">上游版本 61703f8　/　128 行英文原文　/　中文译文供学习</p><div class="tabs"><button class="active" data-lang="0">中文译文</button><button data-lang="1">英文原文</button><a href="https://github.com/mattpocock/skills/blob/61703f8f71d668e40369940cc95e0d758d02e67b/skills/engineering/wayfinder/SKILL.md">上游源码 ↗</a></div><div class="src"><div class="box"><button class="copy">复制译文</button><pre>---
+name: wayfinder
+description: 将单次会话无法容纳的大型工作规划为工单系统中的共享决策地图，逐项解决，直到明确如何到达目标。
+disable-model-invocation: true
+---
+
+一个模糊想法超出了单次会话的容量。先找出通往目标的路径。在仓库的工单系统上建立共享地图，逐项处理决策工单。每单要解决一个问题，得到一项决策，区别于交给开发者执行的功能切片。
+
+先为目标命名，它决定每张工单的方向。目标可以是待交接迭代的规格、规划前必须定下的决策，或数据结构迁移等就地改动。工程、课程等领域均可采用。
+
+## 默认做规划
+每张工单解决一个决策。动手前已无待决事项时地图就完成了。想直接动手时通常该交接了。仅当备注明确改变约定时才把执行纳入地图，否则交付决策。
+
+## 按名称引用
+地图和工单都是有标题的议题。叙述和决策索引中使用标题，把链接、编号或网址藏在标题链接里。避免只显示编号或短标识。
+
+## 地图
+唯一权威地图是带 wayfinder:map 标签的单个议题，各张工单是子议题。地图只作索引，用一句概要链接到工单。完整决策仅保存在对应工单。
+
+具体存放、阻塞关系及可领取项查询取决于工单系统。缺少配置时提醒用户运行 /setup-matt-pocock-skills。查阅系统文档的 Wayfinding operations。没有指定系统时默认使用本地 Markdown。
+
+### 地图正文
+每次会话加载一次概览。通过查询找到未关闭子单，不在正文重复列出。
+
+```markdown
+## 目标
+&lt;用一两行写明终点是何种规格、决策或改动。每次选单前对齐目标。&gt;
+## 备注
+&lt;领域、每次应参考的技能、长期偏好&gt;
+## 已有决策
+- [已关闭工单的标题](链接)：&lt;一句概要，足以判断是否值得打开&gt;
+## 尚未明确
+&lt;范围内暂时无法写成精确问题的内容，后续逐步拆成工单&gt;
+## 范围之外
+&lt;已排除的工作，不再转成工单&gt;
+```
+
+### 工单
+每张子单以系统分配的编号为身份。正文是一次约十万 token 的会话能够处理的问题。
+
+```markdown
+## 问题
+&lt;本单要解决的决策或调查&gt;
+```
+
+单据带 wayfinder:&lt;type&gt; 标签。地图和工单只使用 wayfinder: 系列标签，勿加 ready-for-agent 等开发分类标签。
+
+先认领再开始。将工单指派给负责地图的开发者，其他并发会话就会跳过。未关闭且没有负责人即未认领。
+
+优先用系统原生依赖，便于在界面上看到可领取项。系统不支持时再用正文约定。全部前置项已关闭才解除阻塞。当前可领取集合是仍开放、无阻塞、未认领的子单。
+
+答案在解决时记录，勿塞入正文。产物通过工单链接，避免直接粘贴。
+
+## 工单类型
+HITL 表示人必须参与实时交流，代理不能替人回答。AFK 表示代理可以独立完成。
+- research（AFK）：决策依赖工作目录外的知识时，由子代理调用 research，查文档、第三方 API 或本地知识库等资源。其后必须有一张依赖本调查的 grilling 工单来讨论结果。
+- prototype（HITL）：关键问题是外观或交互行为时调用 prototype，并链接原型。
+- grilling（HITL）：默认类型。对话时分别调用 grilling 和 domain-modeling。
+- task（HITL 或 AFK）：决策前必须完成的实际工作，如注册服务以评估 API、开通访问或迁移数据观察结构。仅用于解除决策阻塞。能独立做就做，否则给人准确清单。完成后记录动作和后续所需事实，例如凭据位置、新网址或行数。
+
+## 尚未明确的部分
+地图有意保留空白。不强行规划仍依赖开放问题的细节。每解决一单，将能精确描述的新问题逐项转成工单，直到路径明确且无剩余工单。
+
+在“尚未明确”记录范围内有待重访的区域或疑问。可粗可细，也让协作者了解方向。判断依据是现在能否精确提问。
+- 能问清，即便暂时受阻或答不了，也建单。
+- 还说不清，就保留概要。别预先拆单，一片未知以后可能变成多单，也可能不再需要。
+
+排除已决定、已建单或已超出范围的内容。
+
+## 范围之外
+目标决定范围。明确不做的内容放进“范围之外”，不会自动变成新单。将来若重新定义目标，作为新工作处理。
+
+已建单后来发现越界时关闭该单，在“范围之外”用一行概述内容和理由，链接已关闭工单。别放入“已有决策”。
+
+## 调用
+两种模式。除研究工单外，每次会话最多解决一单。
+
+### 从模糊想法绘制地图
+1. 调用 grilling 和 domain-modeling 明确目标是规格、决策还是改动。先划定范围。
+2. 再做广度优先的访谈，覆盖整个问题空间，找出未定决策和现在能做的第一步。若没有未知、一次会话可完成，就停下询问用户下一步，无须建图。
+3. 新建 wayfinder:map，填目标和备注，已有决策留空，把未知写入“尚未明确”。
+4. 将能说清的问题建成子单。第二遍再用真实编号连接依赖、写交叉引用，防止占位编号误链接。区分可领取项和受阻项，留下还无法精确描述的部分。
+5. 为每张研究单并行启动全新上下文的子代理调用 research。把发现放在临时 research/&lt;name&gt; 分支，从工单链接。推送分支，不开拉取请求，永不合并。
+6. 停止。本轮只绘图，不手动解决工单。
+
+### 根据地图网址或编号继续
+可额外指定工单，未指定就由代理选择。
+1. 加载地图概要，无须加载全部正文。
+2. 优先用用户指定的工单，否则按顺序取第一张可领取单。没有可领取项时，询问如何把尚未明确的内容变成工单。该区清空前地图仍未完成。开工前先认领。
+3. 读取 wayfinder:&lt;type&gt; 标签，按类型处理。正文不含类型。按需查相关或已关闭工单的全文，调用备注中指定的技能。拿不准时调用 grilling 和 domain-modeling。
+4. 将答案作为解决评论发出，关闭工单，并在地图的“已有决策”下加入概要和链接。
+5. 新问题先建单后连依赖。已能建单的内容移出“尚未明确”，只保留在工单中。发现本单或其他单越界就按范围外处理。更新或删除因该决策失效的工单。
+
+用户可能并行处理不同的无阻塞工单，留意其他会话同时编辑工单系统。</pre></div></div><div class="src" hidden><div class="box"><button class="copy">复制原文</button><pre>---
+name: wayfinder
+description: Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and resolve them one at a time until the way to the destination is clear.
+disable-model-invocation: true
+---
+
+A loose idea has arrived, too big for one agent session, and wrapped in fog: the way from here to the **destination** isn&#x27;t visible yet. Wayfinding is about finding that way, not charging at the destination. This skill charts the way as a **shared map** on the repo&#x27;s issue tracker, then works its **decision tickets** (questions whose resolution is a decision, not slices of a build to execute) one at a time until the route is clear.
+
+The destination varies per effort, and naming it is the first act of charting: it shapes every ticket. It might be a spec to hand off and iterate on, a decision to lock before planning starts, or a change made in place like a data-structure migration. The map is domain-agnostic: engineering work, course content, whatever fits the shape.
+
+## Plan, don&#x27;t do
+
+Wayfinder is **planning** by default: each ticket resolves a decision, and the map is done when the way is clear, with nothing left to decide before someone goes and does the thing. The pull to just do the work is usually the signal you&#x27;ve reached the edge of the map and it&#x27;s time to hand off. An effort can override this in its **Notes**, carrying execution into the map itself, but absent that, produce decisions, not deliverables.
+
+## Refer by name
+
+Every map and ticket is an issue, so it has a **name**: its title. In everything the human reads (narration, the map&#x27;s Decisions-so-far), refer to it by that name, never by a bare id, number, or slug. A wall of `#42, #43, #44` is illegible; names read at a glance. The id and URL don&#x27;t vanish; a name wraps its link, but they ride _inside_ the name, never stand in for it.
+
+## The Map
+
+The map is a single issue on this repo&#x27;s issue tracker, labelled `wayfinder:map`, the canonical artifact. Its tickets are child issues of the map.
+
+The map is an **index**, not a store. It lists the decisions made and points at the tickets that hold their detail; a decision lives in exactly one place, its ticket, so the map never restates it, only gists it and links.
+
+**Where the map, its child tickets, blocking, and frontier queries physically live is tracker-specific.** The issue tracker should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`. Consult the tracker doc&#x27;s &quot;Wayfinding operations&quot; section for how _this_ repo expresses them. If no tracker has been provided, default to the local-markdown tracker.
+
+### The map body
+
+The whole map at low resolution, loaded once per session. Open tickets are **not** listed: they are open child issues, found by query.
+
+```markdown
+## Destination
+
+&lt;what reaching the end of this map looks like: the spec, decision, or change this effort is finding its way to. One or two lines; every session orients to it before choosing a ticket.&gt;
+
+## Notes
+
+&lt;domain; skills every session should consult; standing preferences for this effort&gt;
+
+## Decisions so far
+
+&lt;!-- the index: one line per closed ticket, enough to judge relevance, then zoom the link for the detail the ticket holds --&gt;
+
+- [&lt;closed ticket title&gt;](link): &lt;one-line gist of the answer&gt;
+
+## Not yet specified
+
+&lt;!-- see &quot;Fog of war&quot;: in-scope fog you can&#x27;t ticket yet; graduates as the frontier advances --&gt;
+
+## Out of scope
+
+&lt;!-- see &quot;Out of scope&quot;: work ruled beyond the destination; closed, never graduates --&gt;
+```
+
+### Tickets
+
+Each ticket is a **child issue** of the map; the tracker&#x27;s issue id is its identity. Its body is the question, sized to one 100K token agent session:
+
+```markdown
+## Question
+
+&lt;the decision or investigation this ticket resolves&gt;
+```
+
+Each ticket carries a `wayfinder:&lt;type&gt;` label, one of `research`, `prototype`, `grilling`, `task` (see [Ticket Types](#ticket-types)). `wayfinder:` labels are the only labels a map and its tickets carry, never a triage label like `ready-for-agent`: they are decisions, not implementation work.
+
+A session **claims** a ticket by assigning it to the dev driving the map, **first**, before any work, so concurrent sessions skip it. That assignee _is_ the claim: an open, unassigned ticket is unclaimed.
+
+Blocking uses the tracker&#x27;s **native** dependency relationship: essential because it renders the frontier _visually_ in the tracker&#x27;s own UI, so the human sees what&#x27;s takeable without opening the map. Only a tracker that lacks native blocking falls back to a body convention. A ticket is **unblocked** when every ticket blocking it is closed; the **frontier** is the open, unblocked, unclaimed children, the edge of the known.
+
+The answer isn&#x27;t part of the body; it&#x27;s recorded on resolution (see [Work through the map](#work-through-the-map)). Assets created while resolving a ticket are linked from the issue, not pasted in.
+
+## Ticket Types
+
+Every ticket is either **HITL** (human in the loop, worked _with_ a human who speaks for themselves) or **AFK**, driven by the agent alone. A HITL ticket only resolves through that live exchange; the agent never stands in for the human&#x27;s side of it (a grilling agent that answers its own questions has broken this).
+
+- **Research** (AFK): Reading documentation, third-party APIs, or local resources like knowledge bases to surface a fact a decision waits on. Resolved by a subagent that calls the Skill tool with &quot;research&quot;. It always blocks a grilling ticket where the findings are discussed. Use when knowledge outside the current working directory is required.
+- **Prototype** (HITL): Call the Skill tool with &quot;prototype&quot;. Links the prototype as an asset. Use when &quot;how should it look&quot; or &quot;how should it behave&quot; is the key question.
+- **Grilling** (HITL): Conversation. The default case. Always call the Skill tool twice, for &quot;grilling&quot; and &quot;domain-modeling&quot;.
+- **Task** (HITL or AFK): Manual work that must happen before a _decision_ can be made: nothing to decide, prototype, or research, but the discussion is blocked until it&#x27;s done. Signing up for a service so its API can be judged, provisioning access, moving data so its shape can be seen. This is the one type that _does_ rather than decides, and it earns its place by unblocking a decision, not by delivering the destination. The agent drives it alone where it can (AFK); otherwise it hands the human a precise checklist (HITL). Resolved when the work is done; the answer records what was done and any resulting facts (credentials location, new URLs, row counts) later tickets depend on.
+
+## Fog of war
+
+The map is _deliberately_ incomplete: don&#x27;t chart what you can&#x27;t yet see. Beyond the live tickets lies the **fog of war**: the dim view of decisions and investigations you can tell are coming but can&#x27;t yet pin down, because they hang on questions still open. Resolving a ticket clears the fog ahead of it, graduating whatever&#x27;s now specifiable into fresh tickets, one at a time, until the way to the destination is clear and no tickets remain.
+
+The map&#x27;s **Not yet specified** section is where that dim view is written down: the suspected question, the area to revisit later. It&#x27;s the undiscovered frontier _toward_ the destination: everything here is in scope, just not sharp enough to ticket. Write as loosely or as fully as the view allows; it doubles as a signpost for collaborators reading where the effort is headed.
+
+**Fog or ticket?** The test is whether you can state the question precisely now, _not_ whether you can answer it now.
+
+- **Ticket when** the question is already sharp, even if it&#x27;s blocked and you can&#x27;t act on it yet.
+- **Not yet specified when** you can&#x27;t yet phrase it that sharply. Don&#x27;t pre-slice the fog into ticket-sized pieces: it&#x27;s coarser than a ticket, and one patch may graduate into several tickets, or none, once the frontier reaches it.
+
+**Not yet specified** excludes what&#x27;s already decided (Decisions so far), what&#x27;s already a live ticket, and what&#x27;s out of scope (the next section).
+
+## Out of scope
+
+Fog only ever gathers _toward_ the destination. The destination fixes the scope, so work beyond it is **out of scope**: it isn&#x27;t fog, and it doesn&#x27;t belong in **Not yet specified**. It gets its own **Out of scope** section on the map: work you&#x27;ve consciously ruled out of _this_ effort. Scope, not sharpness, lands it here.
+
+Out-of-scope work never graduates (the frontier stops at the destination), so it returns only if the destination is redrawn, and then as a fresh effort, not a resumption.
+
+Ruling something out of scope is a scoping act, not a step on the route. When a ticket that already exists turns out to sit past the destination (mis-scoped in while charting, or exposed by a resolution), **close it** (a closed ticket is unambiguously off the frontier) and leave one line in the **Out of scope** section: the gist plus why it&#x27;s out of scope, linking the closed ticket. It stays out of **Decisions so far**, which records the route actually walked; a scope boundary isn&#x27;t a step on it.
+
+## Invocation
+
+Two modes. Either way, **never resolve more than one ticket per session**, with the exception of research tickets.
+
+### Chart the map
+
+User invokes with a loose idea.
+
+1. **Name the destination.** Call the Skill tool twice, for &quot;grilling&quot; and &quot;domain-modeling&quot;, to pin down what this map is finding its way to: the spec, decision, or change. The destination fixes the scope, so it&#x27;s settled first.
+2. **Map the frontier.** Grill again, **breadth-first** this time: fan out across the whole space rather than deep on any one thread, surfacing the open decisions and the first steps takeable now. **If this surfaces no fog** (the way to the destination is already clear, the whole journey small enough for one session), you don&#x27;t need a map. Stop and ask the user how they&#x27;d like to proceed.
+3. **Create the map** (label `wayfinder:map`): Destination and Notes filled in, Decisions-so-far empty, the fog sketched into **Not yet specified**.
+4. **Create the tickets you can specify now** as child issues of the map, then wire blocking edges in a **second pass** (issues need ids before they can reference each other). Write cross-references in that pass too, with real ids: a placeholder `#&lt;n&gt;` auto-links to an unrelated issue. Wiring sorts them into the frontier and the blocked; everything you can&#x27;t yet specify stays in the fog: the **Not yet specified** section.
+5. **Fire the research subagents.** For each `research` ticket you just created, spin up a subagent with a fresh context window that calls the Skill tool with &quot;research&quot; to resolve it in parallel, capturing its findings on a throwaway `research/&lt;name&gt;` branch with a context pointer from the ticket. Push the branch but open no PR: it is never merged.
+6. Stop: charting is one session&#x27;s work; it hand-resolves nothing.
+
+### Work through the map
+
+User invokes with a map (URL or number). A ticket is **optional**: without one, you pick the next decision, not the user.
+
+1. Load the **map**: the low-res view, not every ticket body.
+2. Choose the ticket. If the user named one, use it. Otherwise take the first frontier ticket in order; if none remain, ask the user how to turn **Not yet specified** into tickets: the map isn&#x27;t done until it&#x27;s empty. **Claim it**: assign it to yourself before any work.
+3. Resolve it as the type its `wayfinder:&lt;type&gt;` label names (see [Ticket Types](#ticket-types)). Read the label, not just the body: the body never states the type. **Zoom as needed**: fetch the full body of any related or closed ticket on demand; call the Skill tool for whichever skills the `## Notes` block names. If in doubt, call the Skill tool twice, for &quot;grilling&quot; and &quot;domain-modeling&quot;.
+4. Record the resolution: post the answer as a **resolution comment**, **close** the issue, and **add a context pointer** under the map&#x27;s `## Decisions so far` heading.
+5. Add newly-surfaced tickets (create-then-wire); graduate any fog the answer has made specifiable, clearing each graduated patch from **Not yet specified** so it lives only as its new ticket. If the answer reveals that a ticket (this one or another) sits beyond the destination, **rule it out of scope** rather than resolving it on the route. If the decision invalidates other parts of the map, update or delete those tickets.
+
+The user may run unblocked tickets in parallel, so expect other sessions to be editing the tracker concurrently.</pre></div></div></section><div class="next"><a href="../index.html#directory">← 全部技能</a><a href="to-spec.html">接着读　整理功能规格 · to-spec →</a></div><footer>Matt Pocock · MIT　<a href="../index.html#s7">版本说明与许可</a></footer></main><script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+all('.copy').forEach(b=>b.onclick=async()=>{let p=b.nextElementSibling,v=p.textContent,old=b.innerText;try{await navigator.clipboard.writeText(v);b.innerText='已复制'}catch{let r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);b.innerText=document.execCommand('copy')?'已复制':'请手动复制'}setTimeout(()=>b.innerText=old,1400)})
+all('[data-lang]').forEach(b=>b.onclick=()=>{all('.src').forEach((s,i)=>s.hidden=i!==+b.dataset.lang);all('[data-lang]').forEach(x=>x.classList.toggle('active',x===b))})</script></body></html>

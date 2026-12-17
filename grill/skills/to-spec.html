@@ -1,0 +1,133 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>整理功能规格 · to-spec</title><style>
+*{box-sizing:border-box}html{scroll-padding-top:72px}body{margin:0;background:#f6f6f0;color:#192e32;font:16px/1.75 'Microsoft YaHei',sans-serif}main,nav{max-width:1060px;margin:auto;padding:0 28px}header{position:sticky;top:0;background:#f6f6f0f7;border-bottom:1px solid #d3dcd6;z-index:2}nav{display:flex;gap:25px;align-items:center;white-space:nowrap;height:58px;overflow:auto;font-size:14px}nav strong{margin-right:auto;letter-spacing:2px}a{color:#006f67;text-underline-offset:4px}nav a{text-decoration:none;color:#395354}nav a:hover,nav a.on{color:#007466;text-decoration:underline}section{border-bottom:1px solid #c9d6cf;padding:46px 0}small{color:#00736b;font:bold 12px/1.7 Consolas,monospace;letter-spacing:1.6px}h1,h2,h3{line-height:1.32;margin:10px 0 14px;letter-spacing:-.04em}h1{font-size:clamp(32px,5vw,54px)}h2{font-size:31px}h3{font-size:21px;margin-top:28px}p{margin:8px 0}b{font-size:17px}em{font-style:normal;color:#006d60}button,select{cursor:pointer;font:inherit;font-size:14px;border:1px solid #b2c9c2;border-radius:7px;background:white;color:#135851;padding:6px 13px}button:hover,button.active{background:#00695e;color:white}button:focus-visible,a:focus-visible{outline:3px solid #da8726}.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.card,article,details{background:white;border:1px solid #cedbd5;border-radius:14px;padding:22px;min-width:0}.card{background:#123e40;color:white;border:none;padding:26px}.card+div.card{background:#d9eee5;color:#133e3d}.card h3{font:700 clamp(21px,3vw,30px) Consolas,monospace;margin:8px 0 18px}.card small{color:inherit}.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:14px 0}.flow span{background:#e5eee9;padding:8px 14px;border-radius:8px;font-weight:bold;font-size:14px}.card span{background:#ffffff22}.card+div span{background:white}.card p{font-size:15px}.table{overflow:auto;border:1px solid #cfdbd6;border-radius:12px;margin:19px 0;background:white}table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}td{padding:12px 16px;vertical-align:top;min-width:120px}tr+tr{border-top:1px solid #e0e7e2}tr:first-child{background:#e2ebe6;font-weight:bold}td:first-child{font-weight:bold}code,pre{font:15px/1.7 Consolas,'Microsoft YaHei',monospace}code{overflow-wrap:anywhere;color:#03665b}.box{position:relative;background:#142f34;border-radius:11px;color:#f1faf7;margin:12px 0}.copy{position:absolute;top:9px;right:10px;color:#ccede7;background:#23474b;border:0;padding:4px 10px}pre{margin:0;padding:44px 20px 18px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}.hint{background:#fff0d7;padding:14px 18px;border-left:4px solid #e2a44a;margin:16px 0;font-size:15px}article{margin:16px 0}article h3{margin:0 0 10px}summary{cursor:pointer;font-weight:bold;overflow-wrap:anywhere}details{margin:10px 0;padding:15px 20px}summary small{float:right}details pre{max-height:65vh;overflow:auto}details p,.muted,footer{color:#506567;font-size:14px}footer{padding:25px 0 60px}#answer{background:#e8f5ef;border-radius:10px;margin-top:18px;padding:18px}.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tabs a{margin-left:auto}#s6 details{scroll-margin-top:4px}#s6 summary{font:700 18px/1.7 Consolas,monospace}select{max-width:100%}[hidden]{display:none!important}
+@media(max-width:720px){main,nav{padding:0 16px}nav{gap:15px}.pair{grid-template-columns:1fr}.card,article,details{padding:15px}h2{font-size:25px}section{padding:30px 0}td{padding:10px;min-width:95px;font-size:14px}td:first-child{overflow-wrap:anywhere}summary small{display:none}pre{font-size:13px;padding-inline:12px}.flow{gap:6px}.flow span{padding:6px}b{font-size:16px}}
+@media print{header,button,select,.tabs{display:none}body{background:white;color:black}details pre{max-height:none}details,section{break-inside:auto}.box,.card{background:white;color:black}tr{break-inside:avoid}main{padding:0}.table{overflow:visible}td{min-width:0;overflow-wrap:anywhere}}
+</style><style>
+main,nav{max-width:1140px}nav strong{letter-spacing:1px}nav a:first-child{font-weight:bold}h1{letter-spacing:-.045em}h2{font-size:26px}section{padding:32px 0}header{box-shadow:0 2px 10px #122a3005}.hero{display:flex;align-items:center;justify-content:space-between;gap:25px;padding:35px 0 24px}.hero h1{margin:6px 0;font-size:clamp(31px,4vw,47px)}.hero p{margin:0}.stamp{font:700 50px/1 Consolas;color:#087567;letter-spacing:-4px}.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}.tile{display:flex;flex-direction:column;grid-column:span 2;padding:19px;background:white;border:1px solid #cedbd5;border-radius:14px;text-decoration:none;color:inherit;min-width:0;transition:transform .18s,border-color .18s}.tile:hover{transform:translateY(-3px);border-color:#00736b;box-shadow:0 6px 16px #173c3910}.tile:nth-child(-n+2){grid-column:span 3;background:#d9eee5;border-color:transparent}.tile:first-child{background:#123e40;color:white}.tile:first-child small,.tile:first-child .desc{color:#d1ebe6}.tile strong{font:700 22px/1.3 Consolas,monospace;letter-spacing:-.5px}.tile small{display:flex;justify-content:space-between;align-items:center;margin-bottom:9px;letter-spacing:.7px;font-size:13px}.tile i{font:20px/1 sans-serif}.desc{font-size:14px;color:#46605f;margin-top:6px}.tile:nth-last-child(-n+2){grid-column:span 3}.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px}.bar input{margin-left:auto;max-width:100%;width:240px;padding:10px 12px;border:1px solid #b2c9c2;border-radius:8px;font:inherit;font-size:14px}.bar button{border-radius:30px}.grid.filtered .tile{grid-column:span 3}#directory{padding-top:0}.next{display:flex;gap:12px;justify-content:space-between;margin:24px 0;flex-wrap:wrap}.next a,.pill{background:#e1ebe5;padding:8px 12px;border-radius:9px;text-decoration:none}.pill{display:inline-block;margin:4px}#source pre{white-space:pre-wrap;line-height:1.9}.crumb{color:#4b6463;font-size:14px}.ref{font:600 16px Consolas}.flow span{flex:1;text-align:center}.feature{background:#123e40;color:white;padding:25px;border-radius:16px}.feature small{color:#a4dfce}.feature h1{font-family:Consolas,monospace;overflow-wrap:anywhere}.feature .stamp{color:#9edacc}.feature p{color:#ecf7f4}.skill main{max-width:990px}.skill section:first-child{padding-top:25px}.skill nav select{margin-left:auto}.skill .table{margin-bottom:12px}.skill h2{margin-top:0}#source{border-bottom:0}.skill .pair article{margin:0}#overview>h1{font-size:34px}.skill footer{padding-bottom:25px}#directory+section{margin-top:10px}
+@media(max-width:850px){.grid{grid-template-columns:1fr 1fr}.grid .tile,.grid.filtered .tile{grid-column:span 1}.bar input{margin-left:0}.stamp{display:none}.skill nav select{max-width:155px}.flow span{flex:auto}}
+@media(max-width:580px){.grid{display:block}.tile{margin-bottom:10px;padding:15px}.tile small{margin-bottom:4px}.bar input{width:100%}.hero{padding-top:23px}.hero h1{font-size:30px}.hero p{font-size:14px}.feature{padding:17px}.skill nav{gap:12px}.skill nav a:nth-child(3){display:none}.skill nav select{max-width:155px;font-size:13px;padding:5px}.skill .flow{display:grid;grid-template-columns:1fr;text-align:center;font-size:0;gap:3px}.skill .flow span+span:before{content:"↓ ";color:#076b64}.next a{font-size:13px}#overview>h1{font-size:27px}.skill td:first-child{min-width:83px}.bar button{font-size:13px;padding:5px 9px}}
+@media print{.bar,.next,.stamp{display:none}.tile,.tile:first-child,.feature,.tile:first-child .desc,.feature p{background:white;color:black}a{color:inherit}}
+.hub{display:flex;align-items:center;justify-content:space-between;background:#faecd1;border:1px solid #edce95;color:#614520;padding:14px 18px;margin:0 0 20px;text-decoration:none;border-radius:12px;gap:9px;flex-wrap:wrap}.hub span{font-size:14px}.hub:hover{background:#f6e1b9}.tile strong,.next a,.pill,.ref,td{overflow-wrap:anywhere}.tile#setup-matt-pocock-skills strong{font-size:clamp(16px,2vw,21px)}.skill .hero h1.long{font-size:clamp(20px,4vw,38px)}.box pre{word-break:normal}.skill .hero h1{letter-spacing:-.045em}.navlinks{display:flex;flex-wrap:wrap;gap:9px;margin:12px 0}.navlinks a{font-size:14px;padding:6px 10px;background:#e0ece7;border-radius:8px;text-decoration:none}
+@media(min-width:851px){.grid:not(.filtered) .tile:nth-last-child(-n+4){grid-column:span 3}}@media(max-width:580px){.skill .hero h1.long{font-size:clamp(17px,5vw,23px)}.skill nav select{max-width:130px}.tile#setup-matt-pocock-skills strong{font-size:18px}}
+</style><body class="skill"><header><nav><a href="../index.html#directory">← 总览</a><a href="#use">使用方法</a><a href="#example">案例</a><a href="#source">中英源码</a><select aria-label="切换技能" onchange="location.href=this.value"><option value="grill-me.html" >grill-me</option><option value="grill-with-docs.html" >grill-with-docs</option><option value="grilling.html" >grilling</option><option value="domain-modeling.html" >domain-modeling</option><option value="wayfinder.html" >wayfinder</option><option value="to-spec.html" selected>to-spec</option><option value="to-tickets.html" >to-tickets</option><option value="implement.html" >implement</option><option value="code-review.html" >code-review</option><option value="retro.html" >retro</option><option value="setup-matt-pocock-skills.html" >setup-matt-pocock-skills</option><option value="triage.html" >triage</option></select></nav></header><main><section><div class="hero feature"><div><small>AI HERO　 /　 整理功能规格</small><h1>to-spec</h1><p>把讨论变成可验收的规格，默认会发布。</p></div><div class="stamp">06</div></div>
+ <div class="flow"><span>回读已确认答案</span> → <span>确认测试边界</span> → <span>写规格并按配置发布</span></div>
+ <b>什么时候用</b>　访谈结束，需要一份可交接、可验收的规则说明。<br><b>完成标志</b>　规格覆盖用户故事、实现和测试决策、范围外事项。逐条对照原回答。</section>
+ <section id="use"><h2>如何使用</h2><b>在编程助手里输入</b><div class="box"><button class="copy">复制示例</button><pre>/to-spec 整理刚才的周榜讨论，保留迟到事件的处理规则。只在对话中给草稿，先不发布。</pre></div><div class="hint">默认会发布工单。仅需草稿时在请求里明确限制。</div><h3>安装命令</h3><p class="muted">在有 Node.js 和 npx 的终端执行。已安装可跳过。Codex 中输入 $ 搜索技能。</p><div class="box"><button class="copy">复制</button><pre>npx skills@latest add mattpocock/skills --skill=to-spec</pre></div><p class="muted">涉及工单读写时先确认项目配置，缺少配置可用 /setup-matt-pocock-skills。</p></section><section id="example"><small>教学示例　 /　 跨服周榜</small><h2>整理功能规格时，关注什么？</h2><b>写明周一零点前发生的积分，若在零点后第 10 秒整到达，是否还能计入上周。</b><div class="table"><table><tr><td>验收场景</td><td>示例期望</td></tr><tr><td>截止前发生，延迟 9 秒收到</td><td>计入上周</td></tr><tr><td>截止前发生，延迟到截止后第 10 秒整收到</td><td>排除在上周接收窗口之外</td></tr><tr><td>恰好截止时发生</td><td>计入新周</td></tr></table></div><a class="hub" href="../tickets.html"><strong>工单流转指南</strong><span>查看完整示例与可复制模板 →</span></a><a href="../index.html#s5">查看总览中的相关教程 →</a></section><section id="source"><h2>SKILL.md · 中英对照</h2><p class="muted">上游版本 61703f8　/　75 行英文原文　/　中文译文供学习</p><div class="tabs"><button class="active" data-lang="0">中文译文</button><button data-lang="1">英文原文</button><a href="https://github.com/mattpocock/skills/blob/61703f8f71d668e40369940cc95e0d758d02e67b/skills/engineering/to-spec/SKILL.md">上游源码 ↗</a></div><div class="src"><div class="box"><button class="copy">复制译文</button><pre>---
+name: to-spec
+description: 将当前对话整理成功能规格并发布至项目的工单系统。直接综合已讨论的内容，不再进行需求访谈。
+disable-model-invocation: true
+---
+
+根据当前对话及对代码库的理解生成规格。不要再访谈，只整理已知内容。
+
+应当已有工单系统及分类标签的说明。若缺少，请用户运行 /setup-matt-pocock-skills。
+
+## 流程
+1. 若还没调查，先探索仓库现状。全文沿用项目术语，遵守相关 ADR。
+2. 勾勒测试该功能的边界。优先复用已有边界，尽量在最高层测试。若需要新增，也尽量选最高层。全库测试入口越少越好，理想情况只有一个。
+
+向用户确认这些测试边界是否符合预期。
+
+3. 按下列模板写规格并发布到项目工单系统。加 ready-for-agent 标签，无须再分类。
+
+&lt;spec-template&gt;
+## 问题陈述
+从用户视角说明遇到了什么问题。
+
+## 解决方案
+从用户视角说明如何解决。
+
+## 用户故事
+用详尽的编号列表覆盖功能的各个方面。每条都写成下面的形式。
+1. 作为&lt;角色&gt;，我希望&lt;功能&gt;，以便&lt;收益&gt;。
+示例：作为手机银行客户，我希望查看账户余额，以便更好地决定如何消费。
+
+## 实现决策
+列出已定事项，可包括新建或修改的模块、接口调整、开发者澄清的技术细节、架构决策、数据结构变化、API 契约及具体交互。
+具体路径和代码容易过时，避免写入。唯一例外是原型中比文字更精确表达决策的状态机、归约器、模式或类型结构。将关键片段放在对应决策内，注明来自原型，删去演示用代码。
+
+## 测试决策
+列出好测试的标准（仅测外部行为，避开实现细节）、要测的模块和仓库中同类测试的先例。
+
+## 范围之外
+说明本规格明确排除的内容。
+
+## 补充说明
+有关功能的其他备注。
+&lt;/spec-template&gt;</pre></div></div><div class="src" hidden><div class="box"><button class="copy">复制原文</button><pre>---
+name: to-spec
+description: &quot;Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you&#x27;ve already discussed.&quot;
+disable-model-invocation: true
+---
+
+This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
+
+The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+
+## Process
+
+1. Explore the repo to understand the current state of the codebase, if you haven&#x27;t already. Use the project&#x27;s domain glossary vocabulary throughout the spec, and respect any ADRs in the area you&#x27;re touching.
+
+2. Sketch out the seams at which you&#x27;re going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+
+Check with the user that these seams match their expectations.
+
+3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+
+&lt;spec-template&gt;
+
+## Problem Statement
+
+The problem that the user is facing, from the user&#x27;s perspective.
+
+## Solution
+
+The solution to the problem, from the user&#x27;s perspective.
+
+## User Stories
+
+A LONG, numbered list of user stories. Each user story should be in the format of:
+
+1. As an &lt;actor&gt;, I want a &lt;feature&gt;, so that &lt;benefit&gt;
+
+&lt;user-story-example&gt;
+1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
+&lt;/user-story-example&gt;
+
+This list of user stories should be extremely extensive and cover all aspects of the feature.
+
+## Implementation Decisions
+
+A list of implementation decisions that were made. This can include:
+
+- The modules that will be built/modified
+- The interfaces of those modules that will be modified
+- Technical clarifications from the developer
+- Architectural decisions
+- Schema changes
+- API contracts
+- Specific interactions
+
+Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
+
+Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
+
+## Testing Decisions
+
+A list of testing decisions that were made. Include:
+
+- A description of what makes a good test (only test external behavior, not implementation details)
+- Which modules will be tested
+- Prior art for the tests (i.e. similar types of tests in the codebase)
+
+## Out of Scope
+
+A description of the things that are out of scope for this spec.
+
+## Further Notes
+
+Any further notes about the feature.
+
+&lt;/spec-template&gt;</pre></div></div></section><div class="next"><a href="../index.html#directory">← 全部技能</a><a href="to-tickets.html">接着读　拆分开发工单 · to-tickets →</a></div><footer>Matt Pocock · MIT　<a href="../index.html#s7">版本说明与许可</a></footer></main><script>const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+all('.copy').forEach(b=>b.onclick=async()=>{let p=b.nextElementSibling,v=p.textContent,old=b.innerText;try{await navigator.clipboard.writeText(v);b.innerText='已复制'}catch{let r=document.createRange();r.selectNodeContents(p);getSelection().removeAllRanges();getSelection().addRange(r);b.innerText=document.execCommand('copy')?'已复制':'请手动复制'}setTimeout(()=>b.innerText=old,1400)})
+all('[data-lang]').forEach(b=>b.onclick=()=>{all('.src').forEach((s,i)=>s.hidden=i!==+b.dataset.lang);all('[data-lang]').forEach(x=>x.classList.toggle('active',x===b))})</script></body></html>
