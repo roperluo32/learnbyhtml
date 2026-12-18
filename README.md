@@ -6,7 +6,7 @@
 
 - [Grill 与 AI 工程技能](https://roperluo32.github.io/learnbyhtml/grill/) · 12 个技能的中英对照、访谈演示及工单实战。
 - [游戏开发 Skills 中文手册](https://roperluo32.github.io/learnbyhtml/gamedev/) · 83 篇技能中英对照、技能推荐器、实战与工作流。
-- [GameForge 技能手册](https://roperluo32.github.io/learnbyhtml/gameforge/) · 41 个技能的中文导读、英文原文、《雾港》实战示例和 141 份参考文档。
+- [GameForge 技能手册](https://roperluo32.github.io/learnbyhtml/gameforge/) · 41 个技能的中文导读、中英全文、《雾港》实战示例和 141 份英文参考文档。
 
 ## 添加新教程
 

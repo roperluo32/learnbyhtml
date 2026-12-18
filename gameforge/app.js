@@ -70,7 +70,7 @@ function setup(){
   <h2>先试一次导航</h2><p>在目标项目里运行下面的示例。把项目现状换成自己的情况，再按推荐选择下一步。</p>
   ${sample('/gameforge:game-help 我只有一个灯塔游戏的想法，周末想让朋友试玩，先做什么？')}
   <p>工作流按任务组织，团队角色提供专业判断，引擎专项处理具体实现。示例中的路径、日期和参数都可以替换。部分技能会写文件或调用工具，运行前请检查项目状态及权限。</p>
-  <h2>收录范围</h2><p>来自 <a href="${base}README.md">AlterLab GameForge · 7e42ca54</a>，含 41 份 SKILL.md 与 141 份 references 文档。中文导读和《雾港》示例由本站编写，英文原文与源码保留上游内容。版本信息以该快照为准。</p>
+  <h2>收录范围</h2><p>来自 <a href="${base}README.md">AlterLab GameForge · 7e42ca54</a>。41 份 SKILL.md 均提供正文中文译本，141 份独立参考文档保留英文。中文导读和《雾港》示例由本站编写。中文原文为机器辅助翻译，技术细节可对照英文原文，配置字段请查看源码。</p>
   <p>Copyright © 2026 Cem Ipek, AlterLab Creative Technologies Laboratory · <a href="LICENSE">MIT</a>。本页用 <a href="MARKED-LICENSE.txt">Marked</a> 排版。收藏和主题仅保存在当前浏览器。</p><a href="#pick">按项目阶段选技能 →</a></article>`
 }
 function pick(){
@@ -89,27 +89,32 @@ function reader(s,mode,ref){
   const path = files.find(f=>f.split('/').pop()===ref)||s.path
   const raw = sources[s.id][path]
   const suffix = path===s.path?'':'/'+path.split('/').pop()
+  if(suffix && mode==='zh') mode='doc'
+  const language = mode==='zh'?'/zh':''
   const link = m=>'#'+s.id+'/'+m+suffix
   const next = find(s.next)
   main.innerHTML=`<div class="layout"><aside><a href="#home">← 全部技能</a>
-  ${groups.map(g=>`<small>${g}</small>`+guide.filter(t=>t.group===g).map(t=>`<a class="${s===t?'on':''}" href="#${t.id}">${t.title}</a>`).join('')).join('')}</aside>
+  ${groups.map(g=>`<small>${g}</small>`+guide.filter(t=>t.group===g).map(t=>`<a class="${s===t?'on':''}" href="#${t.id}${language}">${t.title}</a>`).join('')).join('')}</aside>
   <div><div class="row between"><a class="back" href="#home">← 技能目录　/　${s.group}</a>${star(s.id)}</div>
   <article><small>game-${s.id}</small><h1>${s.title}</h1>
   <p class="muted">${s.when}</p>
   ${suffix?`<p>参考文档　${path.split('/').pop()}</p>`:''}
   <div class="tabs"><a class="btn ${mode==='guide'?'on':''}" href="#${s.id}">中文导读</a>
+  ${suffix?'':`<a class="btn ${mode==='zh'?'on':''}" href="${link('zh')}">中文原文</a>`}
   <a class="btn ${mode==='doc'?'on':''}" href="${link('doc')}">英文原文</a>
   <a class="btn ${mode==='raw'?'on':''}" href="${link('raw')}">源码</a>
   <a href="${base+path}">GitHub ↗</a></div>
   <div id="content"></div>
   ${files.length>1?`<details><summary>参考文档 · ${files.length-1} 篇</summary>${files.slice(1).map(f=>`<a href="#${s.id}/doc/${f.split('/').pop()}">${f.split('/').pop()}</a>`).join('')}</details>`:''}
-  <div class="row between"><a href="#${s.id}/doc">技能原文 ↑</a><a href="#${next.id}">接着读 · ${next.title} →</a></div></article></div></div>`
+  <div class="row between"><a href="#${s.id}/zh">技能中文原文 ↑</a><a href="#${next.id}${language}">接着读 · ${next.title} →</a></div></article></div></div>`
   const side=$('aside')
   side.scrollTop=$('aside .on').offsetTop-side.clientHeight/2
   if(mode==='raw') $('#content').innerHTML=sample(raw)
-  else if(mode==='doc'){
-    const body = raw.replace(/^---\n[\s\S]*?\n---\n/,'')
-    $('#content').innerHTML='<section class="doc" lang="en">'+marked.parse(body,{renderer})+'</section>'
+  else if(mode==='doc'||mode==='zh'){
+    const zh = mode==='zh'
+    const body = zh ? translations[s.id] : raw.replace(/^---\n[\s\S]*?\n---\n/,'')
+    $('#content').innerHTML=(zh?'<p class="muted">SKILL.md 正文译本 · 机器辅助翻译，命令与代码保留原样。</p>':'')+
+      `<section class="doc" lang="${zh?'zh-CN':'en'}">`+marked.parse(body,{renderer})+'</section>'
     const heads=[...document.querySelectorAll('.doc h1,.doc h2,.doc h3')]
     if(heads.length){
       const select=document.createElement('select')
@@ -152,7 +157,7 @@ function render(){
   const s=find(page)
   document.title=(s?.title||({pick:'帮我选技能',setup:'使用说明'}[page]||'技能目录'))+' · GameForge 手册'
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+(page||'home')))
-  if(s)reader(s,['doc','raw'].includes(mode)?mode:'guide',ref)
+  if(s)reader(s,['zh','doc','raw'].includes(mode)?mode:'guide',ref)
   else if(page==='pick')pick()
   else if(page==='setup')setup()
   else home()
