@@ -90,40 +90,59 @@ function reader(s,mode,ref){
   const raw = sources[s.id][path]
   const suffix = path===s.path?'':'/'+path.split('/').pop()
   if(suffix && mode==='zh') mode='doc'
-  const language = mode==='zh'?'/zh':''
+  const language = mode==='guide'?'':'/'+mode
   const link = m=>'#'+s.id+'/'+m+suffix
   const next = find(s.next)
-  main.innerHTML=`<div class="layout"><aside><a href="#home">← 全部技能</a>
-  ${groups.map(g=>`<small>${g}</small>`+guide.filter(t=>t.group===g).map(t=>`<a class="${s===t?'on':''}" href="#${t.id}${language}">${t.title}</a>`).join('')).join('')}</aside>
-  <div><div class="row between"><a class="back" href="#home">← 技能目录　/　${s.group}</a>${star(s.id)}</div>
-  <article><small>game-${s.id}</small><h1>${s.title}</h1>
+  main.innerHTML=`<div class="layout">
+  <aside class="library" aria-label="技能目录">
+    <div class="filter"><strong>技能目录</strong><input type="search" aria-label="筛选技能" placeholder="筛选技能…"></div>
+    ${groups.map(g=>`<details ${s.group===g?'open':''}><summary>${g}</summary>
+      ${guide.filter(t=>t.group===g).map(t=>`<a data-id="${t.id}" ${s===t?'aria-current="page"':''} href="#${t.id}${language}">${t.title}</a>`).join('')}</details>`).join('')}
+    <p hidden>没有匹配的技能</p>
+  </aside>
+  <article>
+  <div class="crumbs"><a href="#home">技能目录</a> / <span>${s.group}</span> / <span class="id">game-${s.id}</span></div>
+  <select class="switch" aria-label="切换技能">${groups.map(g=>`<optgroup label="${g}">${guide.filter(t=>t.group===g).map(t=>`<option value="#${t.id}${language}" ${s===t?'selected':''}>${t.title}</option>`).join('')}</optgroup>`).join('')}</select>
+  <h1>${s.title}</h1>
   <p class="muted">${s.when}</p>
   ${suffix?`<p>参考文档　${path.split('/').pop()}</p>`:''}
+  <div class="row tools"><label>${star(s.id)}收藏</label>
+  <button data-focus aria-pressed="false"><svg width="16" height="16" viewBox="0 0 16 16" stroke="currentColor" fill="none" stroke-width="1.5"><path d="M2 6V2H6M10 2H14V6M14 10V14H10M6 14H2V10"/></svg><span>专注</span></button>
+  <a href="${base+path}">GitHub ↗</a></div>
   <div class="tabs"><a class="btn ${mode==='guide'?'on':''}" href="#${s.id}">中文导读</a>
   ${suffix?'':`<a class="btn ${mode==='zh'?'on':''}" href="${link('zh')}">中文原文</a>`}
   <a class="btn ${mode==='doc'?'on':''}" href="${link('doc')}">英文原文</a>
   <a class="btn ${mode==='raw'?'on':''}" href="${link('raw')}">源码</a>
-  <a href="${base+path}">GitHub ↗</a></div>
+  </div>
   <div id="content"></div>
   ${files.length>1?`<details><summary>参考文档 · ${files.length-1} 篇</summary>${files.slice(1).map(f=>`<a href="#${s.id}/doc/${f.split('/').pop()}">${f.split('/').pop()}</a>`).join('')}</details>`:''}
-  <div class="row between"><a href="#${s.id}/zh">技能中文原文 ↑</a><a href="#${next.id}${language}">接着读 · ${next.title} →</a></div></article></div></div>`
-  const side=$('aside')
-  side.scrollTop=$('aside .on').offsetTop-side.clientHeight/2
+  <div class="row between"><button data-top>回到顶部 ↑</button><a href="#${next.id}${language}">接着读 · ${next.title} →</a></div></article>
+  <aside class="outline" aria-label="本页目录"><strong>本页目录</strong><div></div>
+  <strong>接着读</strong><a href="#${next.id}${language}">${next.title} →</a><a href="#pick">推荐工作流 ↗</a></aside></div>`
+  $('.switch').onchange=e=>{location.hash=e.target.value}
+  const side=$('.library')
+  const current=side.querySelector('[aria-current]')
+  side.scrollTop=current.offsetTop-side.clientHeight/2
+  side.querySelector('input').oninput=e=>{
+    const term=e.target.value.trim().toLowerCase()
+    for(const group of side.querySelectorAll('details')){
+      for(const a of group.querySelectorAll('a')){
+        const item=find(a.dataset.id)
+        a.hidden=![item.title,item.command,item.when].join(' ').toLowerCase().includes(term)
+      }
+      group.hidden=!group.querySelector('a:not([hidden])')
+      group.open=!!term||group.contains(current)
+    }
+    side.querySelector('p').hidden=!!side.querySelector('details:not([hidden])')
+    side.scrollTop=0
+  }
   if(mode==='raw') $('#content').innerHTML=sample(raw)
   else if(mode==='doc'||mode==='zh'){
     const zh = mode==='zh'
     const body = zh ? translations[s.id] : raw.replace(/^---\n[\s\S]*?\n---\n/,'')
     $('#content').innerHTML=(zh?'<p class="muted">SKILL.md 正文译本 · 机器辅助翻译，命令与代码保留原样。</p>':'')+
       `<section class="doc" lang="${zh?'zh-CN':'en'}">`+marked.parse(body,{renderer})+'</section>'
-    const heads=[...document.querySelectorAll('.doc h1,.doc h2,.doc h3')]
-    if(heads.length){
-      const select=document.createElement('select')
-      select.setAttribute('aria-label','章节跳转')
-      select.add(new Option('跳转到章节…',''))
-      heads.forEach((h,i)=>select.add(new Option(h.textContent,i)))
-      select.onchange=()=>{heads[select.value]?.scrollIntoView();select.value=''}
-      $('#content').prepend(select)
-    }
+    if(!suffix) $('.doc > h1:first-child')?.remove()
   }else{
     $('#content').innerHTML=`<h2>怎么做，如何验收</h2><p>${s.how}</p>
     <h2>《雾港》实战</h2><p>在 <a href="#setup">安装 GameForge</a> 后，把下面的命令粘贴到 Claude Code。</p>
@@ -131,11 +150,56 @@ function reader(s,mode,ref){
     <p class="muted">上游参数提示　<code>${esc(raw.match(/^argument-hint: (.+)$/m)?.[1]||'')}</code></p>
     ${raw.includes('disable-model-invocation: true')?'<p>此技能需要手动调用。</p>':''}`
   }
+  buildOutline()
 }
+let updateOutline
+function buildOutline(){
+  const heads=[...document.querySelectorAll('#content h1,#content h2,#content h3')]
+  const toc=$('.outline div')
+  if(!heads.length){toc.previousElementSibling.hidden=true;return}
+  const select=document.createElement('select')
+  select.className='jump'
+  select.setAttribute('aria-label','章节跳转')
+  select.add(new Option('跳转到章节…',''))
+  const buttons=heads.map((h,i)=>{
+    select.add(new Option(h.textContent,i))
+    const button=document.createElement('button')
+    button.textContent=h.textContent
+    button.onclick=()=>h.scrollIntoView()
+    toc.append(button)
+    return button
+  })
+  select.onchange=()=>{heads[select.value]?.scrollIntoView();select.value=''}
+  $('#content').prepend(select)
+  let active=-1
+  updateOutline=()=>{
+    const i=Math.max(0,heads.findLastIndex(h=>h.getBoundingClientRect().top<=105))
+    if(active===i)return
+    buttons[active]?.removeAttribute('aria-current')
+    const button=buttons[i]
+    button.setAttribute('aria-current','location')
+    const side=toc.parentElement
+    if(button.offsetTop<side.scrollTop||button.offsetTop+button.offsetHeight>side.scrollTop+side.clientHeight)
+      side.scrollTop=button.offsetTop-side.clientHeight/2
+    active=i
+  }
+  updateOutline()
+}
+window.addEventListener('scroll',()=>updateOutline?.(),{passive:true})
+function focusReader(enable){
+  document.body.classList.toggle('focus',enable)
+  $('[data-focus]').setAttribute('aria-pressed',enable)
+  $('[data-focus] span').textContent=enable?'退出专注':'专注'
+}
+window.addEventListener('keydown',e=>{
+  if(e.key==='Escape'&&document.body.classList.contains('focus'))focusReader(false)
+})
 main.onclick=async e=>{
   const b=e.target.closest('button')
   if(!b)return
   const d=b.dataset
+  if('top' in d)window.scrollTo(0,0)
+  if('focus' in d)focusReader(!document.body.classList.contains('focus'))
   if(d.group){filter=d.group;cards()}
   if('reset' in d){filter='全部';query='';home()}
   if(d.star){
@@ -155,6 +219,9 @@ main.onclick=async e=>{
 function render(){
   const [page,mode,ref]=location.hash.slice(1).split('/')
   const s=find(page)
+  updateOutline=null
+  document.body.classList.toggle('reading',!!s)
+  document.body.classList.remove('focus')
   document.title=(s?.title||({pick:'帮我选技能',setup:'使用说明'}[page]||'技能目录'))+' · GameForge 手册'
   document.querySelectorAll('nav a').forEach(a=>a.toggleAttribute('aria-current',a.hash==='#'+(page||'home')))
   if(s)reader(s,['zh','doc','raw'].includes(mode)?mode:'guide',ref)
